@@ -104,32 +104,27 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
 
 ## Firmware
 
-[Betaflight](https://github.com/betaflight/betaflight) against a custom target:
-`BOARD_NAME = OPENFC_LITE_RP2350B`, `MANUFACTURER_ID = OPFC`. The prebuilt uf2
-for the current revision is `firmware/OpenFC-Lite-<rev>_*.uf2`; images for older
-revisions are in `firmware/archive/`. Rev 2 boards need the I/O remap for their
-shorted nets, target `OPENFC_LITE_REV2_RP2350B`. First flash: hold the boot
-button, plug in USB-C, copy the uf2 onto the RP2350 UF2 drive; after that the
-configurator flashes over USB.
+[Betaflight](https://github.com/betaflight/betaflight), target
+`BOARD_NAME = OPENFC_LITE_RP2350B`, `MANUFACTURER_ID = OPDR`. The image for rev3.3 is
+`firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_RP2350B.uf2`, sha256 `56b289c8ba31675128202c710a7b5d97a0ee2908ad5ff872b444e8df31c089e7`; older images are in
+`firmware/archive/`. Rev 2 boards need the I/O remap for their shorted nets, target `OPENFC_LITE_REV2_RP2350B`; their image is in `firmware/archive/`.
 
-Known issue with the image in `firmware/`, found on the OpenFC Lite 20x20
-bench and present on this board because both use the same PIO allocation:
+Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `f5f05a4`; what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `opendrone/openfc-targets`, commit `673b338`, folder `configs/OPDR/`. Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
 
-- The LED strip and the FB OSD both default to PIO2. The OSD program (31 of 32
-  instructions) then no longer fits and the analog OSD stays blank while
-  `status` still shows `OSD: FBOSD`. Workaround: `feature -LED_STRIP`, `save`.
+First flash: hold the boot button, plug in USB-C, copy the uf2 onto the RP2350
+UF2 drive. Later updates: CLI `diff all` and keep the text, CLI `bl rom`, the
+same copy, then paste the diff back and `save`.
 
-The LED pad itself is fine: Q2 has its gate on 3.3 V and its source on GPIO23,
-with R18 (2.4k to +4v5) on the pad, a non-inverting level shifter. (The
-OpenFC Lite 20x20's Q6 is gate-driven with the source on GND and does invert.)
+The LED pad is non-inverting: Q2 has its gate on 3.3 V and its source on
+GPIO23, with R18 (2.4k to +4v5) on the pad. (The OpenFC Lite 20x20's Q6 is
+gate-driven with the source on GND and does invert.)
 
-The config in OpenDrone-hw/betaflight-config `opfc-targets` puts the LED
-strip on PIO1 (`PIO_LEDSTRIP_INDEX 1`); it does not set `LED_STRIP_INVERTED`
-(betaflight/betaflight#15900, needed by the Mini only). On this board PIO1 also carries both PIO UARTs
-(TX3/RX3 pads; TX4/RX4 with ESC telemetry on RX4), 4 state machines in total:
-with betaflight/betaflight#15901 receive-only ESC telemetry takes one, so GPS
-on PIOUART0 + ESC telemetry + LED strip fit; both PIO UARTs fully used plus
-the LED strip does not. An image from that config needs #15901.
+PIO budget: PIO0 DShot, PIO1 both PIO UARTs (TX3/RX3; TX4/RX4 with ESC
+telemetry on RX4) plus the LED strip (`PIO_LEDSTRIP_INDEX 1`), PIO2 the FB OSD.
+On PIO2 the LED strip would leave no room for the OSD program (31 of 32
+instructions) and the analog OSD stays blank. With #15901 receive-only ESC
+telemetry takes one state machine, so GPS on PIOUART0 + ESC telemetry + LED
+strip fit; both PIO UARTs fully used plus the LED strip do not.
 
 ## Repo
 
