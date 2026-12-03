@@ -41,12 +41,19 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-Betaflight, target `OPENFC_LITE_RP2350B`. The image is in
-[`firmware/`](firmware/); older ones are in `firmware/archive/`.
+Betaflight 2026.6.3, target `OPENFC_LITE_RP2350B`. The image is in
+[`firmware/`](firmware/); older ones are in `firmware/archive/`. How it is
+built and tested: `OPENDRONE.md` in
+[OpenDrone-hw/betaflight](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md),
+branch `opendrone/2026.6`.
 
-If the analog OSD stays blank, run `feature -LED_STRIP` and then `save` in the
-Betaflight Configurator CLI (the LED strip is then off). A firmware update
-that runs the OSD and the LED strip together is in progress.
+To update:
+
+1. In the Betaflight App, CLI tab: run `diff all` and save the output.
+2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
+3. Copy the `.uf2` from `firmware/` onto that drive. The board restarts on
+   its own.
+4. Reconnect, paste the saved `diff all` into the CLI and run `save`.
 
 ## In the line
 
