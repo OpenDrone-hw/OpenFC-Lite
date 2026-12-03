@@ -105,11 +105,11 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
 ## Firmware
 
 [Betaflight](https://github.com/betaflight/betaflight), target
-`BOARD_NAME = OPENFC_LITE_RP2350B`, `MANUFACTURER_ID = OPDR`. The image for rev3.3 is
-`firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_RP2350B.uf2`, sha256 `56b289c8ba31675128202c710a7b5d97a0ee2908ad5ff872b444e8df31c089e7`; older images are in
+`BOARD_NAME = OPENFC_LITE`, `MANUFACTURER_ID = ODRO`. The image for rev3.3 is
+`firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE.uf2`, sha256 `af840beae0e4e5ccea949f0722ec63b84a0ae0f315dae8a0e967e30d757c6a45`; older images are in
 `firmware/archive/`. Rev 2 boards need the I/O remap for their shorted nets, target `OPENFC_LITE_REV2_RP2350B`; their image is in `firmware/archive/`.
 
-Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `f5f05a4`; what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `opendrone/openfc-targets`, commit `673b338`, folder `configs/OPDR/`. Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
+Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `d6939ca` (code as `f5f05a4`, the commit the two test builds flew; the later commit only adds `OPENDRONE.md`); what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `odro-openfc-lite`, commit `3b9d568`, folder `configs/ODRO/` (as `673b338` on `opendrone/openfc-targets` with the manufacturer ID and board names of the upstream PR). Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
 
 First flash: hold the boot button, plug in USB-C, copy the uf2 onto the RP2350
 UF2 drive. Later updates: CLI `diff all` and keep the text, CLI `bl rom`, the

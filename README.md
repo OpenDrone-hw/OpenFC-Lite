@@ -41,7 +41,7 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-Betaflight 2026.6.3, target `OPENFC_LITE_RP2350B`. The image is in
+Betaflight 2026.6.3, target `OPENFC_LITE` (manufacturer `ODRO`). Boards flashed before 3 December 2026 report `OPENFC_LITE_RP2350B`: the same firmware under its earlier name. The image is in
 [`firmware/`](firmware/); older ones are in `firmware/archive/`. How it is
 built and tested: `OPENDRONE.md` in
 [OpenDrone-hw/betaflight](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md),
