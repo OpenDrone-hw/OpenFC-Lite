@@ -52,10 +52,11 @@ reverse-polarity protection.
 | OSD video buffer | U11 | COS8051SOT | C7463385 | output driver |
 | microSD slot | Card1 | TF push slot | C393941 | larger footprint |
 
-U9 uses a 3.0 × 2.5 mm LGA-14 footprint. Pins 2 and 3 are grounded and pins
-10 and 11 are open. U9 pin 9 (BMI270 INT2) connects to U2 GPIO15 on
-`/IMU/CLKIN`. Check the pin functions, supply limits and firmware before
-substituting another IMU.
+U9 uses a shared 3.0 × 2.5 mm LGA-14 footprint. On rev3.3, pins 2 and 3
+connect to ground. For the fitted BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
+specifies open or VDDIO for these unused auxiliary pins and excludes ground.
+Pins 10 and 11 are open. Pin 9 (INT2) connects to U2 GPIO15 on `/IMU/CLKIN`.
+Check each sensor's pin functions, supplies, lands and firmware separately.
 
 ## Connectors and I/O
 
