@@ -41,19 +41,45 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-Betaflight 2026.6.3, target `OPENFC_LITE` (manufacturer `ODRO`). Boards flashed before 3 December 2026 report `OPENFC_LITE_RP2350B`: the same firmware under its earlier name. The image is in
-[`firmware/`](firmware/); older ones are in `firmware/archive/`. How it is
-built and tested: `OPENDRONE.md` in
-[OpenDrone-hw/betaflight](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md),
-branch `opendrone/2026.6`.
+The [rev3.3 image](firmware/) runs Betaflight 2026.6.3 for `OPENFC_LITE`
+(`ODRO`). Boards flashed before 3 December 2026 report the earlier target
+name `OPENFC_LITE_RP2350B`. [Older images](firmware/archive/) include rev2.
 
-To update:
+### First flash or recovery
+
+In the [front view](images/front.png), with USB-C on the right, the boot
+button is beside the lower left corner of the large square chip.
+With the board unpowered, hold the button while plugging in USB-C.
+Release it and copy the rev3.3
+`.uf2` to the USB drive that appears. No separate reset pin is needed.
+
+### Update from Betaflight
 
 1. In the Betaflight App, CLI tab: run `diff all` and save the output.
 2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
 3. Copy the `.uf2` from `firmware/` onto that drive. The board restarts on
    its own.
 4. Reconnect, paste the saved `diff all` into the CLI and run `save`.
+
+### Build the rev3.3 image
+
+Use [Betaflight `d6939ca`](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
+and [betaflight-config `3b9d568`](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE).
+The target files are in `configs/ODRO/OPENFC_LITE/`. Set `CONFIG_DIR` to the
+root of the betaflight-config checkout. Follow the [build guide](https://github.com/OpenDrone-hw/betaflight/blob/baf5976e73618a0379da63f28613f7d0d5128bf2/OPENDRONE.md#build)
+for `OPENFC_LITE` with Arm GCC 13.3 and `USE_MAG USE_BARO`.
+`picotool` writes the `.uf2` to Betaflight's `obj/` directory.
+
+## Six-pin connectors on rev3.3
+
+**Check the labels before connecting a cable.** Both sockets accept the
+same plug but supply different voltages. In the [back view](images/back.png),
+with USB-C on the left, the two sockets are along the bottom edge.
+
+| Socket | Labels | Pin 1 |
+|---|---|---|
+| Left · video transmitter (U8) | `10V`, `SBUS` | Switched 10 V rail |
+| Right · peripherals (U14) | `SDA`, `SCL` | +4v5 rail, marked `5V` |
 
 ## In the line
 
