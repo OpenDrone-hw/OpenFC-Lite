@@ -52,16 +52,16 @@ reverse-polarity protection.
 | OSD video buffer | U11 | COS8051SOT | C7463385 | output driver |
 | microSD slot | Card1 | TF push slot | C393941 | larger footprint |
 
-The IMU land pattern is LGA-14 3.0 x 2.5 mm with pads 2 and 3 grounded and 10 and
-11 unconnected, electrically safe for Bosch BMI2xx, TDK ICM-4xxxx and ST LSM6D
-parts alike: swapping the IMU is not a layout change. Pad 9 (INT2 on the BMI270,
-CLKIN on TDK parts) dead-ends on the `imu` sheet, so a TDK part runs without clock sync.
+U9 uses a 3.0 × 2.5 mm LGA-14 footprint. Pins 2 and 3 are grounded and pins
+10 and 11 are open. U9 pin 9 (BMI270 INT2) connects to U2 GPIO15 on
+`/IMU/CLKIN`. Check the pin functions, supply limits and firmware before
+substituting another IMU.
 
 ## Connectors and I/O
 
 | Connector | Ref | Part | Function |
 |---|---|---|---|
-| ESC, 8-pin JST SH, through-hole | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
+| ESC, 8-pin JST SH, side-entry SMD | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
 | VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | +10V, GND, UART0 TX, UART0 RX, GND, UART1 RX |
 | Peripheral, 6-pin JST SH | U14 | SM06B-SRSS-TB | +4v5, GND, PIO UART1 RX/TX, I2C0 SDA/SCL |
 | Receiver, 4-pin JST SH | CN1 | SM04B-SRSS-TB | +5V, GND, PIO UART0 RX/TX |
@@ -169,7 +169,11 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
 - Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
-- Audit the design (part inventory, GPIO map, Betaflight target check): `$KPY hardware/tools/audit_design.py`, writes `hardware/tools/design_audit.md`; needs kicad-skip on `KICAD_SKIP_SITE_PACKAGES`.
+- Run `python3 hardware/tools/audit_design.py` with KiCad CLI installed. It
+  prints the connected pins, rails and parts, and checks GPIO use, pull-ups,
+  ADC filters, the battery divider and the 8-pin connector. Add
+  `--target /path/to/configs/ODRO/OPENFC_LITE/config.h` to compare the
+  literal Betaflight pin definitions. A finding gives exit code 1.
 
 ## Board rules
 
