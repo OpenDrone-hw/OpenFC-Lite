@@ -63,12 +63,27 @@ Release it and copy the rev3.3
 
 ### Build the rev3.3 image
 
-Use [Betaflight `d6939ca`](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
-and [betaflight-config `3b9d568`](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE).
-The target files are in `configs/ODRO/OPENFC_LITE/`. Set `CONFIG_DIR` to the
-root of the betaflight-config checkout. Follow the [build guide](https://github.com/OpenDrone-hw/betaflight/blob/baf5976e73618a0379da63f28613f7d0d5128bf2/OPENDRONE.md#build)
-for `OPENFC_LITE` with Arm GCC 13.3 and `USE_MAG USE_BARO`.
-`picotool` writes the `.uf2` to Betaflight's `obj/` directory.
+Check out [betaflight `d6939ca`](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
+and [betaflight-config `3b9d568`](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE)
+side by side. The target uses `config.h`, `config.mk` and `pico_flash_mem.ld`.
+Start in a clean `betaflight/` tree with [Arm GCC 13.3.Rel1](https://github.com/OpenDrone-hw/betaflight/blob/baf5976e73618a0379da63f28613f7d0d5128bf2/OPENDRONE.md#build)
+and `picotool` 2.3.0 on your path. The submodule pins Pico SDK `ee68c78d`.
+
+```sh
+git submodule update --init lib/modules/pico-sdk
+SOURCE_DATE_EPOCH=1796315832 make \
+  CONFIG=OPENFC_LITE \
+  CONFIG_DIR=../betaflight-config \
+  OPTIONS="USE_MAG USE_BARO" \
+  PICOTOOL="$(command -v picotool)"
+```
+
+The timestamp reproduces the release build date. Compare the resulting
+`obj/betaflight_2026.6.3_RP2350B_OPENFC_LITE.uf2` with the [rev3.3 file](firmware/).
+
+For an RP2350A-family build example, see [OpenFC Lite Mini](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI).
+Its rev3.3 image uses `CONFIG=OPENFC_LITE_MINI` and `SOURCE_DATE_EPOCH=1796315823`.
+The boards have different pin assignments. Use only the image for your board.
 
 ## Six-pin connectors on rev3.3
 
