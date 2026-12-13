@@ -45,6 +45,16 @@ class ControllerAudit(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit.target_pins("#define BOARD_NAME OPENFC_LITE_MINI\n")
 
+    def test_literal_target(self):
+        header = ("#define BOARD_NAME OPENFC_LITE\n#define MANUFACTURER_ID ODRO\n"
+                  "#define FC_TARGET_MCU RP2350B\n#define UART0_TX_PIN PA0\n")
+        self.assertEqual(audit.target_pins(header), {"UART0_TX": 0})
+        for invalid in [header.replace("PA0", "PA00"), header.replace("RP2350B", "RP2350A"),
+                        header.replace("ODRO", "OPDR"), header + "#define MAX_PIN OTHER_PIN\n",
+                        header + "#undef UART0_TX_PIN\n", header + "#define UART0_TX_PIN PA1\n"]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                audit.target_pins(invalid)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -46,14 +46,23 @@ def gpio_map(text):
 
 def target_pins(text):
     """Read direct PA<n> assignments, without running a C preprocessor."""
-    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
-    if re.findall(r"^[ \t]*#define[ \t]+BOARD_NAME[ \t]+(\S+)", text, re.M) != ["OPENFC_LITE"]:
-        raise ValueError("expected the OPENFC_LITE target")
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
+    if re.search(r"^\s*#\s*(if|include|undef)", text, re.M):
+        raise ValueError("expected a flat config.h with literal pin definitions")
+    defines = {}
+    for name, value in re.findall(r"^[ \t]*#[ \t]*define[ \t]+(\w+)\b(.*)$", text, re.M):
+        if name in defines:
+            raise ValueError(f"multiple definitions of {name}")
+        defines[name] = value.strip()
+    if (defines.get("BOARD_NAME"), defines.get("MANUFACTURER_ID"),
+            defines.get("FC_TARGET_MCU")) != ("OPENFC_LITE", "ODRO", "RP2350B"):
+        raise ValueError("expected the OPENFC_LITE target (ODRO, RP2350B)")
     pins = {}
-    for name, gpio in re.findall(r"^\s*#define\s+(\w+)_PIN\s+PA(\d+)\s*$", text, re.M):
-        if name in pins:
-            raise ValueError(f"multiple definitions of {name}_PIN")
-        pins[name] = int(gpio)
+    for name, value in defines.items():
+        if name.endswith("_PIN"):
+            if not re.fullmatch(r"PA(?:0|[1-9][0-9]*)", value):
+                raise ValueError(f"expected a literal PA pin for {name}, found {value!r}")
+            pins[name[:-4]] = int(value[2:])
     return pins
 
 
