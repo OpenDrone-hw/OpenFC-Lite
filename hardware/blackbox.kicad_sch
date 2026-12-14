@@ -1873,7 +1873,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "lib:R_0201_0603Metric"
 			(at 101.092 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -2603,7 +2603,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "lib:C_0201_0603Metric"
 			(at 94.9452 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -2766,5 +2766,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )
