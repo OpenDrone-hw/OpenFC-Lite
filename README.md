@@ -41,7 +41,7 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-For upstream Betaflight, use 2026.12 or later and select
+Official firmware: Betaflight 2026.12.x, target
 [`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE) (`ODRO`).
 
 The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3.
@@ -56,7 +56,7 @@ In the [front view](images/front.png), with USB-C on the right, the boot
 button is beside the lower left corner of the large square chip.
 With the board unpowered, hold the button while plugging in USB-C.
 Release it and copy the rev3.3
-`.uf2` to the USB drive that appears. No separate reset pin is needed.
+`.uf2` to the USB drive that appears.
 
 ### Update from Betaflight
 
@@ -100,8 +100,8 @@ with USB-C on the left, the two sockets are along the bottom edge.
 
 | Socket | Labels | Pin 1 |
 |---|---|---|
-| Left · video transmitter (U8) | `10V`, `SBUS` | Switched 10 V rail |
-| Right · peripherals (U14) | `SDA`, `SCL` | +4v5 rail, marked `5V` |
+| Left, video transmitter (U8) | `10V`, `SBUS` | Switched 10 V rail |
+| Right, peripherals (U14) | `SDA`, `SCL` | +4v5 rail, marked `5V` |
 
 ## In the line
 
