@@ -3,6 +3,8 @@
 Open-Source RP2350 based Flight Controller (FC), 30.5 x 30.5 mm mounting
 pattern (FPV Drone standard). Part of OpenDrone by Incutec product lineup.
 
+Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
+
 ## Architecture
 
 An RP2354B runs Betaflight against a custom target (`rp2350a` sheet). The IMU
@@ -55,7 +57,7 @@ reverse-polarity protection.
 The IMU land pattern is LGA-14 3.0 x 2.5 mm with pads 2 and 3 grounded and 10 and
 11 unconnected, electrically safe for Bosch BMI2xx, TDK ICM-4xxxx and ST LSM6D
 parts alike: swapping the IMU is not a layout change. Pad 9 (INT2 on the BMI270,
-CLKIN on TDK parts) dead-ends on the `imu` sheet, so a TDK part runs without clock sync.
+CLKIN on TDK parts) goes to GPIO15; the target enables `USE_GYRO_CLKIN` on PA15, so a TDK part gets clock sync and the BMI270 leaves it unused.
 
 ## Connectors and I/O
 
