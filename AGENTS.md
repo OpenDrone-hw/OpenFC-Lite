@@ -64,7 +64,7 @@ specifies open or VDDIO for unused pins 2 and 3 and excludes ground.
 Pad 9 connects to U2 GPIO15 on `/IMU/CLKIN`. It is INT2 on the BMI270 and
 can serve as [CLKIN on the ICM-42688-P](https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf#page=95).
 The `OPENFC_LITE` target enables `USE_GYRO_CLKIN` and sets
-`GYRO_1_CLKIN_PIN` to `PA15`, so a TDK part gets clock sync and the BMI270
+`GYRO_1_CLKIN_PIN` to `PA15`, so an ICM-42688-P gets clock sync and the BMI270
 leaves it unused.
 
 ## Connectors and I/O
