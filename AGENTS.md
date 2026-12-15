@@ -54,16 +54,24 @@ reverse-polarity protection.
 | OSD video buffer | U11 | COS8051SOT | C7463385 | output driver |
 | microSD slot | Card1 | TF push slot | C393941 | larger footprint |
 
-The IMU land pattern is LGA-14 3.0 x 2.5 mm with pads 2 and 3 grounded and 10 and
-11 unconnected, electrically safe for Bosch BMI2xx, TDK ICM-4xxxx and ST LSM6D
-parts alike: swapping the IMU is not a layout change. Pad 9 (INT2 on the BMI270,
-CLKIN on TDK parts) goes to GPIO15; the target enables `USE_GYRO_CLKIN` on PA15, so a TDK part gets clock sync and the BMI270 leaves it unused.
+U9 is a shared LGA-14 3.0 x 2.5 mm land pattern for Bosch BMI2xx, TDK
+ICM-4xxxx and ST LSM6D parts: swapping the IMU is not a layout change.
+
+Rev3.3 leaves pads 10 and 11 open and grounds pads 2 and 3. For the fitted
+BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
+specifies open or VDDIO for unused pins 2 and 3 and excludes ground.
+
+Pad 9 connects to U2 GPIO15 on `/IMU/CLKIN`. It is INT2 on the BMI270 and
+can serve as [CLKIN on the ICM-42688-P](https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf#page=95).
+The `OPENFC_LITE` target enables `USE_GYRO_CLKIN` and sets
+`GYRO_1_CLKIN_PIN` to `PA15`, so an ICM-42688-P gets clock sync and the BMI270
+leaves it unused.
 
 ## Connectors and I/O
 
 | Connector | Ref | Part | Function |
 |---|---|---|---|
-| ESC, 8-pin JST SH, through-hole | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
+| ESC, 8-pin JST SH, side-entry SMD | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
 | VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | +10V, GND, UART0 TX, UART0 RX, GND, UART1 RX |
 | Peripheral, 6-pin JST SH | U14 | SM06B-SRSS-TB | +4v5, GND, PIO UART1 RX/TX, I2C0 SDA/SCL |
 | Receiver, 4-pin JST SH | CN1 | SM04B-SRSS-TB | +5V, GND, PIO UART0 RX/TX |
