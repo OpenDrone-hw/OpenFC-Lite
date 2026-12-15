@@ -50,12 +50,15 @@ The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3.
 
 If your board reports `OPENFC_LITE_RP2350B`, it uses the earlier
 target name. The [archive](firmware/archive/) contains images for both rev2
-and rev3.3. Check the revision printed on your board before choosing an image.
+and rev3.3.
+
+**Check the revision before flashing.** Rev3.3 boards have `REV3.3` printed
+on the PCB; rev2 boards have no revision marking. The rev3.3 image and the
+steps below are for rev3.3 only. A rev2 board needs the rev2 image from the
+[archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
+grounded on rev2.
 
 ### First flash or recovery
-
-These steps install the rev3.3 image. A rev2 board needs the rev2 image from
-the [archive](firmware/archive/): rev3.3 remaps GPIOs.
 
 In the [front view](images/front.png), with USB-C on the right, the boot
 button is beside the lower left corner of the large square chip.
