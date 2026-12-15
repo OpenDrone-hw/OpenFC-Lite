@@ -54,9 +54,8 @@ reverse-polarity protection.
 | OSD video buffer | U11 | COS8051SOT | C7463385 | output driver |
 | microSD slot | Card1 | TF push slot | C393941 | larger footprint |
 
-U9's shared 3.0 × 2.5 mm LGA-14 footprint is intended for Bosch BMI2xx,
-TDK ICM-4xxxx and ST LSM6D variants. Check each sensor's pin functions,
-supplies, lands and firmware separately.
+U9 is a shared LGA-14 3.0 x 2.5 mm land pattern for Bosch BMI2xx, TDK
+ICM-4xxxx and ST LSM6D parts: swapping the IMU is not a layout change.
 
 Rev3.3 leaves pads 10 and 11 open and grounds pads 2 and 3. For the fitted
 BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
