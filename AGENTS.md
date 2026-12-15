@@ -64,7 +64,8 @@ specifies open or VDDIO for unused pins 2 and 3 and excludes ground.
 Pad 9 connects to U2 GPIO15 on `/IMU/CLKIN`. It is INT2 on the BMI270 and
 can serve as [CLKIN on the ICM-42688-P](https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf#page=95).
 The `OPENFC_LITE` target enables `USE_GYRO_CLKIN` and sets
-`GYRO_1_CLKIN_PIN` to `PA15`.
+`GYRO_1_CLKIN_PIN` to `PA15`, so a TDK part gets clock sync and the BMI270
+leaves it unused.
 
 ## Connectors and I/O
 
@@ -178,11 +179,7 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
 - Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
-- Run `python3 hardware/tools/audit_design.py` with KiCad CLI installed. It
-  prints the connected pins, rails and parts, and checks GPIO use, pull-ups,
-  ADC filters, the battery divider and the 8-pin connector. Add
-  `--target /path/to/configs/ODRO/OPENFC_LITE/config.h` to compare the
-  literal Betaflight pin definitions. A finding gives exit code 1.
+- Audit the design (part inventory, GPIO map, Betaflight target check): `$KPY hardware/tools/audit_design.py`, writes `hardware/tools/design_audit.md`; needs kicad-skip on `KICAD_SKIP_SITE_PACKAGES`.
 
 ## Board rules
 
