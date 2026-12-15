@@ -54,6 +54,9 @@ and rev3.3. Check the revision printed on your board before choosing an image.
 
 ### First flash or recovery
 
+These steps install the rev3.3 image. A rev2 board needs the rev2 image from
+the [archive](firmware/archive/): rev3.3 remaps GPIOs.
+
 In the [front view](images/front.png), with USB-C on the right, the boot
 button is beside the lower left corner of the large square chip.
 With the board unpowered, hold the button while plugging in USB-C.
@@ -79,7 +82,7 @@ Start in a clean `betaflight/` tree with [Arm GCC 13.3.Rel1](https://github.com/
 and `picotool` 2.3.0 on your path. The submodule pins Pico SDK `ee68c78d`.
 
 ```sh
-git submodule update --init lib/modules/pico-sdk
+git submodule update --init --checkout --recursive -- lib/modules/pico-sdk
 SOURCE_DATE_EPOCH=1796315832 make \
   CONFIG=OPENFC_LITE \
   CONFIG_DIR=../betaflight-config \
