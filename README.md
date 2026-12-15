@@ -41,8 +41,12 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-The [rev3.3 image](firmware/) runs Betaflight 2026.6.3 for `OPENFC_LITE`
-(`ODRO`). If your board reports `OPENFC_LITE_RP2350B`, it uses the earlier
+For upstream Betaflight, use 2026.12 or later and select
+[`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE) (`ODRO`).
+
+The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3.
+
+If your board reports `OPENFC_LITE_RP2350B`, it uses the earlier
 target name. The [archive](firmware/archive/) contains images for both rev2
 and rev3.3. Check the revision printed on your board before choosing an image.
 
@@ -58,11 +62,11 @@ Release it and copy the rev3.3
 
 1. In the Betaflight App, CLI tab: run `diff all` and save the output.
 2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
-3. Copy the `.uf2` from `firmware/` onto that drive. The board restarts on
-   its own.
+3. To install the OpenDrone build, copy the rev3.3 `.uf2` from `firmware/`
+   onto that drive. The board restarts on its own.
 4. Reconnect and review the saved settings. When changing targets, skip the
-   old `board_name` and `manufacturer_id` lines. Restore compatible settings
-   in the CLI and run `save`.
+   old `board_name` and `manufacturer_id` lines. Restore compatible
+   settings in the CLI and run `save`.
 
 ### Build the rev3.3 image
 
