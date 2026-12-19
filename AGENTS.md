@@ -121,9 +121,7 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
 
 Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `d6939ca` (code as `f5f05a4`, the commit the two test builds flew; the later commit only adds `OPENDRONE.md`); what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `odro-openfc-lite`, commit `3b9d568`, folder `configs/ODRO/` (as `673b338` on `opendrone/openfc-targets` with the manufacturer ID and board names of the upstream PR). Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
 
-First flash: hold the boot button, plug in USB-C, copy the uf2 onto the RP2350
-UF2 drive. Later updates: CLI `diff all` and keep the text, CLI `bl rom`, the
-same copy, then paste the diff back and `save`.
+Flashing and updating: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
 The LED pad is non-inverting: Q2 has its gate on 3.3 V and its source on
 GPIO23, with R18 (2.4k to +4v5) on the pad. (The OpenFC Lite 20x20's Q6 is
