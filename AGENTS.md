@@ -3,8 +3,6 @@
 Open-Source RP2350 based Flight Controller (FC), 30.5 x 30.5 mm mounting
 pattern (FPV Drone standard). Part of OpenDrone by Incutec product lineup.
 
-Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
-
 ## Architecture
 
 An RP2354B runs Betaflight against a custom target (`rp2350a` sheet). The IMU
@@ -123,9 +121,7 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
 
 Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `d6939ca` (code as `f5f05a4`, the commit the two test builds flew; the later commit only adds `OPENDRONE.md`); what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `odro-openfc-lite`, commit `3b9d568`, folder `configs/ODRO/` (as `673b338` on `opendrone/openfc-targets` with the manufacturer ID and board names of the upstream PR). Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
 
-First flash: hold the boot button, plug in USB-C, copy the uf2 onto the RP2350
-UF2 drive. Later updates: CLI `diff all` and keep the text, CLI `bl rom`, the
-same copy, then paste the diff back and `save`.
+Flashing and updating: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
 The LED pad is non-inverting: Q2 has its gate on 3.3 V and its source on
 GPIO23, with R18 (2.4k to +4v5) on the pad. (The OpenFC Lite 20x20's Q6 is
@@ -166,13 +162,13 @@ kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenFC.net hardware/Ope
 
 ## Rules
 
-The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy of the [hardware-template](https://github.com/OpenDrone-hw/hardware-template/blob/main/AGENTS.md#board-rules) section. Only what differs for this board is listed here.
+The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md#board-rules) apply. Only what differs for this board is listed here.
 
 ## Revisions
 
 | Rev | Date | Change |
 |---|---|---|
-| Rev3.3 | 2026-08-25 | Export `OpenFC-Lite-rev3.3`. Silkscreen rebranded OpenDrone -> incutec for export restriction reasons on flagging anything containing 'Drone'. |
+| Rev3.3 | 2026-08-25 | Export `OpenFC-Lite-rev3.3`. Silkscreen brand: incutec. |
 | Rev 3.1 | 2026-08-14 | TPS2116 mux replaced by the DSK24 diode-OR into +4v5. |
 | Rev 3 | 2026-08-11 | LMR51635 bucks raise input to 3S-8S, LP5912-1.8 gyro LDO, BMI270 IMU. |
 | Rev 2 | 2026-06-06 | Flown. |
@@ -183,32 +179,3 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
 - Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
 - Audit the design (part inventory, GPIO map, Betaflight target check): `$KPY hardware/tools/audit_design.py`, writes `hardware/tools/design_audit.md`; needs kicad-skip on `KICAD_SKIP_SITE_PACKAGES`.
-
-## Board rules
-
-The same in every board repository, checked in CI. Edit only in
-[hardware-template](https://github.com/OpenDrone-hw/hardware-template/blob/main/AGENTS.md#board-rules).
-
-- **Never text-edit** `.kicad_sch`, `.kicad_pcb` or `.kicad_dru`. Use KiCad or
-  the pcbnew API. kicad-skip loses KiCad 10 content: use a full S-expression
-  parser, `kicad-cli sch upgrade --force`, then an ERC and netlist diff.
-- **Close KiCad** before a script writes: it overwrites files on save and
-  reads the library tables only at start.
-- **Agents edit metadata only** (part numbers, datasheet links, text
-  variables). They never change nets, wiring, routing, placement, footprints
-  or a value that changes the circuit: a person does that by hand.
-- **One person holds a layout at a time.** KiCad files do not merge: claim it
-  on Discord first.
-- **Run ERC and DRC** before every pull request, DRC with
-  `--schematic-parity --refill-zones`. A new finding type or a higher count
-  needs review before merge.
-- **Project-local libraries only.** Place parts from `hardware/KiCad-Library`
-  first (`PARTS-USED.md`), else import into `hardware/lib` with
-  `<hardware-tooling>/hardware/kicad/import_part.py`, never raw `easyeda2kicad` output. A library update is its own reviewed commit, then DRC.
-- **No suppliers, prices or quotes** in a repository.
-
-On macOS `kicad-cli` is in `/Applications/KiCad/KiCad.app/Contents/MacOS/` and
-`KPY`, KiCad's Python, is
-`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`.
-`<hardware-tooling>` is a checkout of Incutec hardware tooling.
-Full guide: [CONTRIBUTING](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md).
