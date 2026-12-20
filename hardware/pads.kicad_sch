@@ -3048,16 +3048,6 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 116.84) (xy 199.39 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5390bc15-3976-4868-8a04-a9b716c15242")
-	)
-	(wire
-		(pts
 			(xy 186.69 43.18) (xy 186.69 29.21)
 		)
 		(stroke
@@ -3345,16 +3335,6 @@
 			(type default)
 		)
 		(uuid "a29021c6-494e-48e6-af4a-300447468a17")
-	)
-	(wire
-		(pts
-			(xy 196.85 116.84) (xy 196.85 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a2aa5087-16fc-40a7-ba60-ec4b40db9705")
 	)
 	(wire
 		(pts
@@ -3826,16 +3806,6 @@
 		)
 		(uuid "0401f469-42b0-43a2-8a73-99bd319ad3b7")
 	)
-	(label "I2C0.SDA"
-		(at 196.85 116.84 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "47e19905-0c1c-4672-bc54-da2b533e0809")
-	)
 	(label "PU1TX"
 		(at 195.58 148.59 90)
 		(effects
@@ -3915,16 +3885,6 @@
 			(justify left bottom)
 		)
 		(uuid "e59047fe-ea91-4a0b-be9b-84fe8d5cb91f")
-	)
-	(label "I2C0.SCL"
-		(at 199.39 116.84 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f266d99b-7987-4ed0-a6d2-600b8bd2940a")
 	)
 	(hierarchical_label "LED_STRIP"
 		(shape input)
@@ -7996,83 +7956,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 181.61 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "61ceeb0a-c2e7-4a54-89d8-3059675ea946")
-		(property "Reference" "#PWR0155"
-			(at 181.61 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 181.61 106.934 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 181.61 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 181.61 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 181.61 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1e1d3f28-06da-4f0e-aab7-5e3d7a5ee4c5")
-		)
-		(instances
-			(project "OpenFC"
-				(path "/fb88b6f9-ee39-4640-a9d4-04a17ceeac64/e8ddc219-4a16-40b0-9f20-756a7d038611"
-					(reference "#PWR0155")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "lib:SM04B-SRSS-TB")
 		(at 158.75 138.43 180)
 		(unit 1)
@@ -8949,6 +8832,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 181.61 113.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "76c2a6c8-d037-4a94-905c-4a3accccc7a6")
+		(property "Reference" "#PWR0156"
+			(at 181.61 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 181.61 117.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 181.61 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 181.61 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 181.61 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d4c0def4-c250-4742-9999-f66f852b1bf3")
+		)
+		(instances
+			(project "OpenFC"
+				(path "/fb88b6f9-ee39-4640-a9d4-04a17ceeac64/e8ddc219-4a16-40b0-9f20-756a7d038611"
+					(reference "#PWR0156")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
 		(at 78.74 57.15 90)
 		(unit 1)
@@ -9563,6 +9523,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 199.39 113.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "82dd0ae5-1711-413d-8c37-e9887fcd20b1")
+		(property "Reference" "#PWR0155"
+			(at 199.39 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 199.39 117.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 199.39 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 199.39 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 199.39 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "746dc2fb-7322-41b9-be48-8bdca8af49d3")
+		)
+		(instances
+			(project "OpenFC"
+				(path "/fb88b6f9-ee39-4640-a9d4-04a17ceeac64/e8ddc219-4a16-40b0-9f20-756a7d038611"
+					(reference "#PWR0155")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 49.53 110.49 180)
 		(unit 1)
@@ -10035,8 +10072,9 @@
 		)
 	)
 	(symbol
-		(lib_id "lib:SM06B-SRSS-TB(LF)(SN)")
-		(at 194.31 107.95 90)
+		(lib_id "lib:SM04B-SRSS-TB")
+		(at 190.5 109.22 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10047,7 +10085,7 @@
 		(fields_autoplaced yes)
 		(uuid "95841b02-7cf9-48e9-9003-b91e491b0036")
 		(property "Reference" "U14"
-			(at 193.04 95.25 90)
+			(at 190.5 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10056,8 +10094,8 @@
 				)
 			)
 		)
-		(property "Value" "SM06B-SRSS-TB(LF)(SN)"
-			(at 193.04 97.79 90)
+		(property "Value" "SM04B-SRSS-TB"
+			(at 190.5 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10066,8 +10104,8 @@
 				)
 			)
 		)
-		(property "Footprint" "lib:CONN-SMD_SM06B-SRSS-TB-LF-SN"
-			(at 212.09 107.95 0)
+		(property "Footprint" "lib:CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN"
+			(at 190.5 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10078,7 +10116,7 @@
 			)
 		)
 		(property "Datasheet" "${OPENDRONE_LIB}/datasheet/JST-SH-SR-Series.pdf"
-			(at 214.63 107.95 0)
+			(at 190.5 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10089,29 +10127,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 194.31 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C160405"
-			(at 217.17 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SM06B-SRSS-TB(LF)(SN)"
-			(at 378.46 172.72 0)
+			(at 190.5 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10122,7 +10138,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 378.46 172.72 0)
+			(at 190.5 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10132,29 +10148,45 @@
 				)
 			)
 		)
-		(pin "5"
-			(uuid "12a13ae5-4fc8-4f23-bcd0-844ab3230a86")
+		(property "MPN" "SM04B-SRSS-TB(LF)(SN)"
+			(at 190.5 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-		(pin "1"
-			(uuid "4777e7d8-9dc2-4e12-a6b2-98a3d3a63d04")
-		)
-		(pin "7"
-			(uuid "fbf24d5f-9164-4f4e-9663-f338b5bfdfca")
-		)
-		(pin "2"
-			(uuid "61a18099-b4f2-4c35-8a6e-252dab4d6150")
-		)
-		(pin "3"
-			(uuid "b6b39358-4e19-4896-884a-07c3470f179b")
-		)
-		(pin "4"
-			(uuid "cb2f0a45-4ce9-41ad-9807-df7c7bf7c4cf")
+		(property "LCSC" "C160404"
+			(at 190.5 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "6"
-			(uuid "05b908ec-02c9-450e-9af1-1c8054c49b47")
+			(uuid "7389e970-139e-4342-84e0-a691436a833a")
 		)
-		(pin "8"
-			(uuid "22e2f406-1abb-4976-89ed-e8c91188fb1c")
+		(pin "5"
+			(uuid "416b5628-b88b-4c6c-bdc9-9106526d32dc")
+		)
+		(pin "4"
+			(uuid "49e41f15-490a-46a1-a808-7a43ac65a126")
+		)
+		(pin "3"
+			(uuid "ef71c905-af2e-4421-ae4e-694669cce2ba")
+		)
+		(pin "2"
+			(uuid "99cb9647-4a50-4262-9b34-72d068cd3f5b")
+		)
+		(pin "1"
+			(uuid "47390ae4-d366-4a40-9df4-8a7b54e75fab")
 		)
 		(instances
 			(project "OpenFC"
@@ -10713,83 +10745,6 @@
 			(project "OpenFC"
 				(path "/fb88b6f9-ee39-4640-a9d4-04a17ceeac64/e8ddc219-4a16-40b0-9f20-756a7d038611"
 					(reference "#PWR0100")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 204.47 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a018c50f-adca-438c-9d43-4603f8714b49")
-		(property "Reference" "#PWR0156"
-			(at 204.47 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 204.47 106.934 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 204.47 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 204.47 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 204.47 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b56dc4dc-fd11-4edb-a98c-e583b7d4c328")
-		)
-		(instances
-			(project "OpenFC"
-				(path "/fb88b6f9-ee39-4640-a9d4-04a17ceeac64/e8ddc219-4a16-40b0-9f20-756a7d038611"
-					(reference "#PWR0156")
 					(unit 1)
 				)
 			)
