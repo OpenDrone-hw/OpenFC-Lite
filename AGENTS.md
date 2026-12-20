@@ -44,8 +44,8 @@ reverse-polarity protection.
 |---|---|---|---|---|
 | MCU | U2 | RP2354B, QFN-80 | C39843328 | 12 MHz crystal X1, 3.3 uH buck |
 | IMU | U9 | BMI270 | C2836813 | multi-source land pattern, note below |
-| 10 V buck | U6 | LMR51635YDDCR | C45262770 | 3 A, switched rail |
-| 5 V buck | U16 | LMR51635YDDCR | C45262770 | 3 A, always on |
+| 10 V buck | U6 | LMR51635YDDCR | C45262770 | 3.5 A, switched rail |
+| 5 V buck | U16 | LMR51635YDDCR | C45262770 | 3.5 A, always on |
 | Power OR | D6, D10 | DSK24 | C64890 | +5V and +5V_USB into +4v5 |
 | 3.3 V LDO | U7 | LP5912-3.3DRVR | C524780 | logic rail |
 | 1.8 V gyro LDO | U15 | LP5912-1.8DRVR | C2876234 | IMU analog supply |
@@ -54,14 +54,12 @@ reverse-polarity protection.
 | OSD video buffer | U11 | COS8051SOT | C7463385 | output driver |
 | microSD slot | Card1 | TF push slot | C393941 | larger footprint |
 
-U9 is a shared LGA-14 3.0 x 2.5 mm land pattern for Bosch BMI2xx, TDK
-ICM-4xxxx and ST LSM6D parts. The parts do not share pin functions:
-before a swap, check pins 2, 3, 9, 10 and 11 against the datasheet, because it
-can need net and layout changes.
-
-Rev3.3 leaves pads 10 and 11 open and grounds pads 2 and 3. For the fitted
-BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
-specifies open or VDDIO for unused pins 2 and 3 and excludes ground.
+U9 is a shared LGA-14 3.0 x 2.5 mm land pattern. Pins 2, 3, 10 and 11 are open
+and pin 7 is on GND, which is in spec for the Bosch BMI270 and the TDK
+ICM-426xx and ICM-456xx: all accept these pins open, and
+[Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
+forbids ground on pins 2 and 3. Rev3.3 and earlier ground pins 2 and 3. ST
+LSM6D parts fit the land pattern but want pins 2 and 3 on VDDIO or GND.
 
 Pad 9 connects to U2 GPIO15 on `/IMU/CLKIN`. It is INT2 on the BMI270 and
 can serve as [CLKIN on the ICM-42688-P](https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf#page=95).
@@ -112,7 +110,8 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
   rail. Do not merge them to save a regulator.
 - RP2354 core buck placement follows RP2350 datasheet section 6.3.8.1: L1 and
   its input and output capacitors stay on the MCU side, with copper cut away
-  under the switch node.
+  under the switch node. L1's polarity dot sits at pad 1, the +1.1 V end
+  (RP2350 datasheet figures 23 and 25).
 
 ## Firmware
 
