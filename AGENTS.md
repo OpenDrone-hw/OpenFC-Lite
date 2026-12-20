@@ -80,7 +80,7 @@ leaves it unused.
 |---|---|---|---|
 | ESC, 8-pin JST SH, side-entry SMD | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
 | VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | +10V, GND, UART0 TX, UART0 RX, GND, UART1 RX |
-| Peripheral, 6-pin JST SH | U14 | SM06B-SRSS-TB | +4v5, GND, PIO UART1 RX/TX, I2C0 SDA/SCL |
+| Serial (GPS), 4-pin JST SH | U14 | SM04B-SRSS-TB | +4v5, GND, PIO UART1 RX/TX; I2C0 SDA/SCL on pads J18/J15 |
 | 4-pin JST SH (GPS or receiver) | CN1 | SM04B-SRSS-TB | +4v5, GND, PIO UART0 RX/TX |
 | Camera, 3-pin JST SH | U13 | SM03B-SRSS-TB | +5V, GND, video in |
 | USB-C | USB1 | 16-pin | Configuration and flashing, USB full speed |
