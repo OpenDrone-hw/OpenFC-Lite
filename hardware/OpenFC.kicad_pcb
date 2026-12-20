@@ -6318,7 +6318,7 @@
 				)
 			)
 		)
-		(property "Value" "6.49k"
+		(property "Value" "2.4k"
 			(at 0 1.05 0)
 			(layer "F.Fab")
 			(uuid "c6ba953e-daa6-4d6d-a16d-6b3d9935cca2")
@@ -6363,7 +6363,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2107920"
+		(property "LCSC" "C166281"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6376,7 +6376,7 @@
 				)
 			)
 		)
-		(property "MPN" "AF0201FR-076K49L"
+		(property "MPN" "RTT012401FTH"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6389,7 +6389,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "RALEC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6466,7 +6466,7 @@
 			(size 0.46 0.4)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.25)
-			(net "+4v5")
+			(net "+3.3V")
 			(pintype "passive")
 			(uuid "00a25a18-59f4-43a4-9f9e-93d861653c8a")
 		)
@@ -37730,6 +37730,14 @@
 		(uuid "75c3dba9-c934-4423-bade-9cdacd61643f")
 	)
 	(segment
+		(start 161.4475 88.4875)
+		(end 161.19 88.23)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "7991f064-4829-4e53-a6a7-a83c19b84901")
+	)
+	(segment
 		(start 164.5 93.47)
 		(end 165.156397 93.47)
 		(width 0.3)
@@ -37920,6 +37928,14 @@
 		(layer "F.Cu")
 		(net "+3.3V")
 		(uuid "eaef32bc-8eb7-4eb9-a4dc-ae8b49fcefbe")
+	)
+	(segment
+		(start 161.4475 88.825)
+		(end 161.4475 88.4875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "ed28ab96-159b-49ca-8799-73c51233fb74")
 	)
 	(segment
 		(start 148.19 83.3)
@@ -44980,14 +44996,6 @@
 		(uuid "76981be9-c297-4502-9552-da8c613b00a1")
 	)
 	(segment
-		(start 161.4475 88.4875)
-		(end 161.19 88.23)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "+4v5")
-		(uuid "7991f064-4829-4e53-a6a7-a83c19b84901")
-	)
-	(segment
 		(start 140.26 90.93)
 		(end 139.87 91.32)
 		(width 0.1)
@@ -45018,14 +45026,6 @@
 		(layer "F.Cu")
 		(net "+4v5")
 		(uuid "e68ceb42-4545-4181-acc3-582ba90ce510")
-	)
-	(segment
-		(start 161.4475 88.825)
-		(end 161.4475 88.4875)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "+4v5")
-		(uuid "ed28ab96-159b-49ca-8799-73c51233fb74")
 	)
 	(via
 		(at 162.16 77.82)
