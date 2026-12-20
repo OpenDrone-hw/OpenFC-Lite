@@ -779,7 +779,7 @@
     "DOC_MCU": "RP2354B (QFN-80)",
     "DOC_NAME": "OpenFC-Lite",
     "DOC_PROTOCOL": "DShot",
-    "DOC_RATING": "3S-8S input; rail currents not yet bench-characterized",
+    "DOC_RATING": "3S-8S input, BEC 10 V switchable + 5 V always-on, 3.5 A",
     "DOC_TAGLINE": "RP2354B Betaflight flight controller, microSD blackbox, analog OSD, external RX",
     "DOC_VARIANT": "30×30",
     "OPENDRONE_LIB": "${KIPRJMOD}/KiCad-Library"
