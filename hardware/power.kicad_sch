@@ -2841,7 +2841,7 @@
 		)
 		(uuid "f6f3f153-39ce-4e47-9fc5-74d305154f45")
 	)
-	(text "5V Power MUX"
+	(text "Diode-OR to +4v5"
 		(exclude_from_sim no)
 		(at 52.07 124.46 0)
 		(effects
@@ -2923,7 +2923,7 @@
 		)
 		(uuid "9e139686-f187-42ab-b24c-41856209132c")
 	)
-	(text "Up to 6.5V input (5V)\nThermal Protection\nShort circuit protection\nReverse current protection\nLow noise for RF and analog circuits"
+	(text "2.5 - 16V input (fed from +4v5)\nThermal shutdown, foldback current limit\nNo reverse-current protection\nLow noise for RF and analog circuits"
 		(exclude_from_sim no)
 		(at 164.592 106.426 0)
 		(effects
@@ -2956,9 +2956,9 @@
 		)
 		(uuid "cc6fbabe-a8a3-4e0d-9bae-b0155d6b5924")
 	)
-	(text "1.8V 1.2A LDO (high PSRR)\n"
+	(text "1.8 V gyro LDO (LP5912, 500 mA, fed from 3.3 V)"
 		(exclude_from_sim no)
-		(at 191.516 28.448 0)
+		(at 222.5 28.448 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -2990,9 +2990,9 @@
 		)
 		(uuid "f47a8180-e15d-460f-aa6a-1b64ac1d9a7e")
 	)
-	(text "3.3V 0.5A MAIN LDO "
+	(text "3.3V 1A MAIN LDO (TLV76733)"
 		(exclude_from_sim no)
-		(at 184.404 97.028 0)
+		(at 196 97.028 0)
 		(effects
 			(font
 				(size 2.54 2.54)
