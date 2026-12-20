@@ -92,7 +92,7 @@ first; TX and RX are named from the controller's side.
 | Camera (U13), 3-pin | Top edge, left | 5 V, GND, video in |
 | Serial (CN1), 4-pin | Left edge, above USB-C | 4.5 V (+4v5, also powered from USB), GND, PIO UART0 RX, TX |
 | Video transmitter (U8), 6-pin | Bottom edge, left | Switched 10 V, GND, UART0 TX, RX, GND, DJI SBUS (to UART1 RX only through JP1) |
-| Serial (U14), 4-pin | Bottom edge, right | 4.5 V (+4v5, marked `5V`, also powered from USB), GND, PIO UART1 RX, TX |
+| Serial (U14), 4-pin | Bottom edge, right | 4.5 V (+4v5, marked `4.5v`, also powered from USB), GND, PIO UART1 RX, TX |
 
 I2C0 is on solder pads (SDA, SCL), not on a socket. ESC telemetry on P1 shares PIO UART1 RX with U14.
 

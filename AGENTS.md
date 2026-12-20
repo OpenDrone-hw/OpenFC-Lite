@@ -189,4 +189,3 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
 - Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
-- Audit the design (part inventory, GPIO map, Betaflight target check): `$KPY hardware/tools/audit_design.py`, writes `hardware/tools/design_audit.md`; needs kicad-skip on `KICAD_SKIP_SITE_PACKAGES`.
