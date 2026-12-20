@@ -25,7 +25,7 @@ mounting pattern, part of the incutec OpenDrone line.
 | Blackbox | microSD |
 | OSD | Analog and digital |
 | UARTs | 4 |
-| General-purpose I/O | 4 PWM-capable pins (GPIO28-31) on the 8-pin connector; the Betaflight target runs bidirectional DShot on them |
+| General-purpose I/O | 4 PWM-capable pins (GPIO28-31) on the 8-pin connector, bidirectional DShot in Betaflight |
 | RX | External, CRSF or SBUS |
 | Input | 3-8S* LiPo (9.0-33.6 V) |
 | BEC | 10 V switchable + 5 V always-on, 3.5 A |
@@ -35,7 +35,7 @@ mounting pattern, part of the incutec OpenDrone line.
 | Dimensions | 37.9 x 37.9 mm |
 | PCB | 6-layer, 1.6 mm |
 
-* Also runs on 2S; the 10 V VTX output then follows the battery voltage instead of holding 10 V.
+* 2S also works. The 10 V output then drops to battery voltage.
 
 DJI O3 or O4 together with a receiver: remove the SBUS wire (pin 6) from the DJI cable. Connector pin 6 is on the same net as the RX1 pad (UART1 RX, the default receiver input), so the air unit's SBUS output and the receiver drive one line and the receiver is not detected.
 
@@ -43,40 +43,15 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-Which file to install on a board you bought: [opendrone.be/guides/flash](https://opendrone.be/guides/flash). The images and build steps below are for building it yourself.
+Which build a board ships with, which file to install and how to update:
+[opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
 Official firmware: Betaflight 2026.12.x, target
 [`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE) (`ODRO`).
-
 The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3.
-
-If your board reports `OPENFC_LITE_RP2350B`, it uses the earlier
-target name. The [archive](firmware/archive/) contains images for both rev2
-and rev3.3.
-
-**Check the revision before flashing.** Rev3.3 boards have `REV3.3` printed
-on the PCB; rev2 boards have no revision marking. The rev3.3 image and the
-steps below are for rev3.3 only. A rev2 board needs the rev2 image from the
+Rev2 boards (no revision marking on the PCB) need the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
 grounded on rev2.
-
-### First flash or recovery
-
-In the [front view](images/front.png), with USB-C on the right, the boot
-button is beside the lower left corner of the large square chip.
-With the board unpowered, hold the button while plugging in USB-C.
-Release it and copy the rev3.3
-`.uf2` to the USB drive that appears.
-
-### Update from Betaflight
-
-1. In the Betaflight App, CLI tab: run `diff all` and save the output.
-2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
-3. To install the OpenDrone build, copy the rev3.3 `.uf2` from `firmware/`
-   onto that drive. The board restarts on its own.
-4. Reconnect and review the saved settings. When changing targets, skip the
-   old `board_name` and `manufacturer_id` lines. Restore compatible
-   settings in the CLI and run `save`.
 
 ### Build the rev3.3 image
 
@@ -113,14 +88,10 @@ with USB-C on the left, the two sockets are along the bottom edge.
 | Left, video transmitter (U8) | `10V`, `SBUS` | Switched 10 V rail |
 | Right, peripherals (U14) | `SDA`, `SCL` | +4v5 rail, marked `5V` |
 
-## In the line
-
-What pairs with what, and what is available:
-[opendrone.be](https://opendrone.be).
-
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). What pairs with what, and what is
+available: [opendrone.be](https://opendrone.be).
 
 ## License
 
