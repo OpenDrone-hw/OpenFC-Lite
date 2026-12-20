@@ -8942,7 +8942,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "4.7uF"
 			(at 191.26 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8953,7 +8953,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 188.93 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -8985,7 +8985,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76929"
+		(property "LCSC" "C23733"
 			(at 187.96 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8996,7 +8996,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105KEA2D"
+		(property "MPN" "CL05A475MP5NRNC"
 			(at -10.16 -50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9007,7 +9007,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at -10.16 -50.8 0)
 			(hide yes)
 			(show_name no)
