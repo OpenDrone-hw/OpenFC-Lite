@@ -3074,6 +3074,12 @@
 		(uuid "3dde5799-73e2-4bf2-a802-bab46fcc4dcb")
 	)
 	(junction
+		(at 186.69 55.245)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4082e2c0-74e5-4310-b75f-bd456edd219e")
+	)
+	(junction
 		(at 118.11 36.83)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3110,7 +3116,7 @@
 		(uuid "5c8e4e5b-b3f3-4816-8872-61975937f9e4")
 	)
 	(junction
-		(at 193.04 54.61)
+		(at 191.77 55.245)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "630c5a12-8435-4db0-b641-9625d77ac9db")
@@ -3126,12 +3132,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6ca72a95-01e0-426e-bf52-d3b2280417de")
-	)
-	(junction
-		(at 181.61 54.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "78439212-d3fc-4d8a-badf-531659dede96")
 	)
 	(junction
 		(at 229.87 129.54)
@@ -3375,7 +3375,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 57.15) (xy 198.12 57.15)
+			(xy 191.77 57.785) (xy 186.69 57.785)
 		)
 		(stroke
 			(width 0)
@@ -3465,7 +3465,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 63.5) (xy 181.61 67.31)
+			(xy 169.545 63.5) (xy 169.545 67.31)
 		)
 		(stroke
 			(width 0)
@@ -3485,7 +3485,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 55.88) (xy 181.61 54.61)
+			(xy 169.545 55.88) (xy 169.545 54.61)
 		)
 		(stroke
 			(width 0)
@@ -3515,7 +3515,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 54.61) (xy 198.12 54.61)
+			(xy 191.77 55.245) (xy 198.12 55.245)
 		)
 		(stroke
 			(width 0)
@@ -3525,13 +3525,23 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 54.61) (xy 193.04 57.15)
+			(xy 191.77 55.245) (xy 191.77 57.785)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "45b18fc8-8556-4d61-977c-fa6bf68c690c")
+	)
+	(wire
+		(pts
+			(xy 198.12 55.245) (xy 198.12 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45da0004-61b1-4e52-9673-44c61dc16be1")
 	)
 	(wire
 		(pts
@@ -3582,6 +3592,16 @@
 			(type default)
 		)
 		(uuid "4de37b82-c3a5-4ce9-9495-10d0aa40a1e0")
+	)
+	(wire
+		(pts
+			(xy 186.69 57.785) (xy 186.69 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51c075ae-2e78-4a53-a9a1-bbff1bf364fd")
 	)
 	(wire
 		(pts
@@ -3765,7 +3785,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 67.31) (xy 205.74 67.31)
+			(xy 169.545 67.31) (xy 205.74 67.31)
 		)
 		(stroke
 			(width 0)
@@ -3775,7 +3795,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 54.61) (xy 193.04 54.61)
+			(xy 186.69 55.245) (xy 191.77 55.245)
 		)
 		(stroke
 			(width 0)
@@ -4162,6 +4182,16 @@
 			(type default)
 		)
 		(uuid "e04ee3be-fd73-4d0c-82ce-b915a2360a91")
+	)
+	(wire
+		(pts
+			(xy 186.69 57.15) (xy 198.12 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1f05016-b253-4b46-9c05-b68fd5fa5b19")
 	)
 	(wire
 		(pts
@@ -5818,7 +5848,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 181.61 54.61 0)
+		(at 169.545 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5829,7 +5859,7 @@
 		(fields_autoplaced yes)
 		(uuid "376af6b5-ee13-47aa-b4b9-1aece7eec24e")
 		(property "Reference" "#PWR071"
-			(at 181.61 58.42 0)
+			(at 169.545 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5840,7 +5870,7 @@
 			)
 		)
 		(property "Value" "+4v5"
-			(at 181.61 49.53 0)
+			(at 169.545 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5850,7 +5880,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 181.61 54.61 0)
+			(at 169.545 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5861,7 +5891,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 54.61 0)
+			(at 169.545 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5872,7 +5902,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 181.61 54.61 0)
+			(at 169.545 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6737,7 +6767,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 187.96 62.23 0)
+		(at 186.69 62.865 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6748,7 +6778,7 @@
 		(fields_autoplaced yes)
 		(uuid "57cfb52d-7d3f-4c25-a7e8-36c460fdfa09")
 		(property "Reference" "#PWR0169"
-			(at 187.96 68.58 0)
+			(at 186.69 69.215 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6759,7 +6789,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 187.96 67.31 0)
+			(at 186.69 67.945 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6769,7 +6799,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 187.96 62.23 0)
+			(at 186.69 62.865 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6780,7 +6810,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 62.23 0)
+			(at 186.69 62.865 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6791,7 +6821,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 187.96 62.23 0)
+			(at 186.69 62.865 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7290,7 +7320,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 187.96 54.61 0)
+		(at 186.69 55.245 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7301,7 +7331,7 @@
 		(fields_autoplaced yes)
 		(uuid "6c7523b9-e565-4593-9bf1-748a4a648aa6")
 		(property "Reference" "#PWR0168"
-			(at 187.96 58.42 0)
+			(at 186.69 59.055 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7312,7 +7342,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 187.96 49.53 0)
+			(at 186.69 50.165 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7322,7 +7352,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 187.96 54.61 0)
+			(at 186.69 55.245 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7333,7 +7363,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 54.61 0)
+			(at 186.69 55.245 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7344,7 +7374,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 187.96 54.61 0)
+			(at 186.69 55.245 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7914,7 +7944,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 181.61 59.69 0)
+		(at 169.545 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7922,10 +7952,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b0dcb3b2-8ef2-4926-bfc7-d02f9ca3e2b6")
 		(property "Reference" "C31"
-			(at 185.42 58.4199 0)
+			(at 184.15 59.0549 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7936,7 +7965,7 @@
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 185.42 60.9599 0)
+			(at 184.15 61.5949 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7947,7 +7976,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 182.5752 63.5 0)
+			(at 170.5102 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7958,7 +7987,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 59.69 0)
+			(at 169.545 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7969,7 +7998,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 181.61 59.69 0)
+			(at 169.545 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7980,7 +8009,7 @@
 			)
 		)
 		(property "LCSC" "C23733"
-			(at 181.61 59.69 0)
+			(at 169.545 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7991,7 +8020,7 @@
 			)
 		)
 		(property "MPN" "CL05A475MP5NRNC"
-			(at 8.89 -142.24 0)
+			(at -3.175 -142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8002,7 +8031,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 8.89 -142.24 0)
+			(at -3.175 -142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8922,7 +8951,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 187.96 58.42 0)
+		(at 186.69 59.055 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8932,7 +8961,7 @@
 		(dnp no)
 		(uuid "d20f2aff-abe9-4196-97df-1a40dd6bf58a")
 		(property "Reference" "C28"
-			(at 187.96 55.88 0)
+			(at 186.69 56.515 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8943,7 +8972,7 @@
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 191.26 58.42 0)
+			(at 189.99 59.055 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8954,7 +8983,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 188.93 62.23 0)
+			(at 187.66 62.865 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8965,7 +8994,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 58.42 0)
+			(at 186.69 59.055 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8976,7 +9005,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 187.96 58.42 0)
+			(at 186.69 59.055 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8986,7 +9015,7 @@
 			)
 		)
 		(property "LCSC" "C23733"
-			(at 187.96 58.42 0)
+			(at 186.69 59.055 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8997,7 +9026,7 @@
 			)
 		)
 		(property "MPN" "CL05A475MP5NRNC"
-			(at -10.16 -50.8 0)
+			(at -11.43 -50.165 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9008,7 +9037,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at -10.16 -50.8 0)
+			(at -11.43 -50.165 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

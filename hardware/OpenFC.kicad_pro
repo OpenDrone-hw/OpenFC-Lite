@@ -178,7 +178,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -190,7 +189,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -202,7 +200,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -551,11 +548,10 @@
       "+10V": "rgb(255, 11, 126)",
       "+3.3V": "rgb(220, 255, 167)",
       "+5V": "rgb(255, 55, 57)",
-      "+5V_BUCK": "rgb(255, 69, 48)",
       "+5V_USB": "rgb(255, 115, 56)",
       "+BATT": "rgb(255, 2, 12)"
     },
-    "netclass_assignments": {},
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "50Ohm",
