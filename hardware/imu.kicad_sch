@@ -1671,7 +1671,7 @@
 		)
 		(uuid "814bc068-0288-4b38-984b-d418e5d4ebf1")
 	)
-	(text "Universal IMU wiring and LGA footprint (BMI270, LSM6, TDK..)"
+	(text "Shared LGA-14 IMU footprint, wired for BMI270/BMI423 (pins 2 and 3 open).\nLSM6 parts need pins 2 and 3 tied to VDDIO or GND."
 		(exclude_from_sim no)
 		(at 94.996 31.242 0)
 		(effects
@@ -1681,7 +1681,7 @@
 		)
 		(uuid "9bd0ba82-cd12-494a-97ee-6dc4849f204f")
 	)
-	(text_box "CLKIN not supported by LSM6DSV16XTR, but it is just a simple wire and it might be used when using other pin-compatible IMUs.\nThis will be left inside, at least for testing."
+	(text_box "Pin 9: INT2 on the BMI270, CLKIN on the ICM-42688-P.\nWired to GPIO15 (Betaflight GYRO_1_CLKIN_PIN), so an ICM-42688-P gets clock sync."
 		(exclude_from_sim no)
 		(at 113.03 38.1 0)
 		(size 34.29 16.2161)
