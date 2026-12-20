@@ -10318,7 +10318,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "ALLPOWER"
 			(at 167.64 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -17643,7 +17643,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "ALLPOWER"
 			(at 476.25 25.4 0)
 			(hide yes)
 			(show_name no)

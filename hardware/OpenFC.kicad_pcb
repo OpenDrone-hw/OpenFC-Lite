@@ -7205,7 +7205,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "ALLPOWER"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14876,9 +14876,9 @@
 			(uuid "3321c9ee-12ac-4e11-afe9-bccd0a9a0588")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/lib.3dshapes/TF-SMD_TF-PUSH.wrl"
+		(model "${KIPRJMOD}/lib.3dshapes/TF-SMD_TF-PUSH.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 -2.45 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -23955,7 +23955,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "ALLPOWER"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31148,45 +31148,6 @@
 		(layer "Edge.Cuts")
 		(uuid "45632f52-bb9f-4320-938b-89e75713f6c1")
 	)
-	(gr_text "F = SIGNAL\n"
-		(at 182.87 76.87 0)
-		(layer "F.Cu")
-		(uuid "f7fcd4bd-c6f0-48a0-a33f-dff8cfcf0b78")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "B = SIGNAL"
-		(at 183.02 91.76 0)
-		(layer "B.Cu")
-		(uuid "faae6a14-d94d-4b98-9e4e-8c303b9810ca")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "LN1 = GROUND"
-		(at 182.87 79.87 0)
-		(layer "In1.Cu")
-		(uuid "1d63eb00-24dd-4ce9-b010-e7e159d0ec91")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
 	(gr_text "10V buck"
 		(at 142.31 104.17 0)
 		(layer "F.SilkS")
@@ -34052,19 +34013,6 @@
 			)
 		)
 	)
-	(gr_text "LN2 = SIGNALS"
-		(at 182.87 82.87 0)
-		(layer "In2.Cu")
-		(uuid "766c55c6-015b-4619-9517-8ccdbfd4584c")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
 	(gr_text "TP0"
 		(at 164.63 82.53 0)
 		(layer "B.SilkS")
@@ -35459,32 +35407,6 @@
 					(xy 156.30553 93.237145)
 				)
 			)
-		)
-	)
-	(gr_text "LN3 = PWR "
-		(at 182.87 85.59 0)
-		(layer "In3.Cu")
-		(uuid "5f30fc63-3f04-41b7-846a-f404ae1b92a3")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "LN4 = GROUND"
-		(at 182.87 88.59 0)
-		(layer "In4.Cu")
-		(uuid "06ad62f2-6fa7-4a58-9de9-95da3c80657e")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
-			)
-			(justify left bottom)
 		)
 	)
 	(gr_text "front side of drone"
