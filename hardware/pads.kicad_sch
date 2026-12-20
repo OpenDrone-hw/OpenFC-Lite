@@ -4256,7 +4256,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 50.546 53.848 90)
 			(hide yes)
 			(show_name no)
@@ -4413,7 +4413,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "I2C0.SCL"
 			(at 78.994 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -4572,7 +4572,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M3"
 			(at 145.796 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -4730,7 +4730,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 190.754 159.512 90)
 			(hide yes)
 			(show_name no)
@@ -5042,7 +5042,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "U1RX"
 			(at 54.356 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -5436,7 +5436,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "UART0_TX"
 			(at 189.484 19.558 90)
 			(hide yes)
 			(show_name no)
@@ -5802,7 +5802,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M1"
 			(at 133.096 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -5960,7 +5960,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 153.416 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -6039,7 +6039,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "4V5"
 			(at 48.006 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -6434,7 +6434,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "VIDEO_OUT"
 			(at 150.114 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -6513,7 +6513,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "LED_STRIP"
 			(at 56.896 53.848 90)
 			(hide yes)
 			(show_name no)
@@ -6593,7 +6593,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "10V"
 			(at 199.644 19.558 90)
 			(hide yes)
 			(show_name no)
@@ -6751,7 +6751,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "10V"
 			(at 159.766 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -6909,7 +6909,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "VIDEO_IN"
 			(at 113.284 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -6988,7 +6988,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 31.496 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -7067,7 +7067,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 83.566 24.638 90)
 			(hide yes)
 			(show_name no)
@@ -7225,7 +7225,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 62.484 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -7384,7 +7384,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 179.324 19.558 90)
 			(hide yes)
 			(show_name no)
@@ -7463,7 +7463,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "RSSI"
 			(at 39.116 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -7622,7 +7622,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "VBAT"
 			(at 115.316 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -7701,7 +7701,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "PU1RX"
 			(at 203.454 159.512 90)
 			(hide yes)
 			(show_name no)
@@ -7780,7 +7780,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "LED_STRIP"
 			(at 89.916 24.638 90)
 			(hide yes)
 			(show_name no)
@@ -8341,7 +8341,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 116.586 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -8812,7 +8812,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "3V3"
 			(at 106.934 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -8891,7 +8891,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "UART1_TX"
 			(at 60.706 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -9268,7 +9268,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 98.044 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -9347,7 +9347,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 156.464 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -9740,7 +9740,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "U1RX"
 			(at 174.244 19.558 90)
 			(hide yes)
 			(show_name no)
@@ -9819,7 +9819,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "BUZZER-"
 			(at 87.376 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -9898,7 +9898,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "LED_STRIP"
 			(at 56.896 24.638 90)
 			(hide yes)
 			(show_name no)
@@ -9977,7 +9977,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "ADC2"
 			(at 54.864 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -10343,7 +10343,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 50.546 24.638 90)
 			(hide yes)
 			(show_name no)
@@ -10502,7 +10502,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 194.564 19.558 90)
 			(hide yes)
 			(show_name no)
@@ -10582,7 +10582,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M4"
 			(at 152.146 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -10817,7 +10817,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "4V5"
 			(at 184.404 159.512 90)
 			(hide yes)
 			(show_name no)
@@ -10896,7 +10896,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "PU1TX"
 			(at 197.104 159.512 90)
 			(hide yes)
 			(show_name no)
@@ -10976,7 +10976,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 121.666 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -11446,7 +11446,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 67.056 99.568 90)
 			(hide yes)
 			(show_name no)
@@ -11602,7 +11602,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 83.566 53.848 90)
 			(hide yes)
 			(show_name no)
@@ -12074,7 +12074,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "CURRENT"
 			(at 128.016 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -12231,7 +12231,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "UART0_RX"
 			(at 184.404 19.558 90)
 			(hide yes)
 			(show_name no)
@@ -12311,7 +12311,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M2"
 			(at 139.446 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -12548,7 +12548,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "PIOUART0_TX"
 			(at 162.814 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -12704,7 +12704,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "I2C0.SDA"
 			(at 85.344 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -12940,7 +12940,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "PIOUART0_RX"
 			(at 169.164 181.102 90)
 			(hide yes)
 			(show_name no)
@@ -13019,7 +13019,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "LED_STRIP"
 			(at 89.916 53.848 90)
 			(hide yes)
 			(show_name no)
