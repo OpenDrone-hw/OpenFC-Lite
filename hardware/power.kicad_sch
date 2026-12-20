@@ -2876,7 +2876,7 @@
 		)
 		(uuid "4caf014e-588c-4ecb-b506-f14ff47973d5")
 	)
-	(text "06/06/2026"
+	(text "${REV_DATE}"
 		(exclude_from_sim no)
 		(at 215.392 193.294 0)
 		(effects
@@ -2889,9 +2889,9 @@
 		)
 		(uuid "5de05589-4020-4996-82b9-f3bc7a71212d")
 	)
-	(text "2"
+	(text "${REV}"
 		(exclude_from_sim no)
-		(at 269.748 193.294 0)
+		(at 268.9479 193.294 0)
 		(effects
 			(font
 				(size 1.778 1.778)
@@ -2899,6 +2899,7 @@
 				(bold yes)
 				(color 0 0 0 1)
 			)
+			(justify left)
 		)
 		(uuid "7d103911-0755-4e97-995b-257477da4f3f")
 	)
