@@ -87,6 +87,10 @@ leaves it unused.
 
 Everything else is solder pads (`pads` sheet).
 
+JP1, a solder jumper open by default, links VTX connector U8 pin 6 (DJI SBUS) to
+UART1 RX, the default Serial RX. Open, an ELRS receiver on UART1 works with the
+stock DJI cable; bridge it to take SBUS from the air unit instead.
+
 ### GPIO map
 
 | GPIO | Function |
