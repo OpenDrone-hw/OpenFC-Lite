@@ -9051,7 +9051,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "4.7uF"
 			(at 232.41 63.4999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9095,7 +9095,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C415703"
+		(property "LCSC" "C23733"
 			(at 228.6 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -9106,7 +9106,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J226ME11D"
+		(property "MPN" "CL05A475MP5NRNC"
 			(at 8.89 -2.54 0)
 			(hide yes)
 			(show_name no)
@@ -9117,7 +9117,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 8.89 -2.54 0)
 			(hide yes)
 			(show_name no)
