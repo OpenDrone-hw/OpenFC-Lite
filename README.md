@@ -37,7 +37,7 @@ mounting pattern, part of the incutec OpenDrone line.
 
 * 2S also works. The 10 V output then drops to battery voltage.
 
-DJI O3 or O4 together with a receiver: remove the SBUS wire (pin 6) from the DJI cable. Connector pin 6 is on the same net as the RX1 pad (UART1 RX, the default receiver input), so the air unit's SBUS output and the receiver drive one line and the receiver is not detected.
+DJI O3 or O4: the SBUS wire (VTX connector pin 6) reaches UART1 RX, the default receiver input, only through solder jumper JP1, which ships open. A receiver on the RX1 pad works with the stock DJI cable. To take SBUS from the air unit instead, bridge JP1. On rev3.3 boards pin 6 is wired to RX1 directly: remove the SBUS wire from the DJI cable when a receiver is fitted.
 
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
@@ -81,16 +81,20 @@ For an RP2350A-family build example, see [OpenFC Lite Mini](https://github.com/O
 Its rev3.3 image uses `CONFIG=OPENFC_LITE_MINI` and `SOURCE_DATE_EPOCH=1796315823`.
 The boards have different pin assignments. Use only the image for your board.
 
-## Six-pin connectors on rev3.3
+## Connectors
 
-**Check the labels before connecting a cable.** Both sockets accept the
-same plug but supply different voltages. In the [back view](images/back.png),
-with USB-C on the left, the two sockets are along the bottom edge.
+In the [back view](images/back.png), USB-C is on the left. Pin 1 is listed
+first; TX and RX are named from the controller's side.
 
-| Socket | Labels | Pin 1 |
+| Socket | Where | Pins |
 |---|---|---|
-| Left, video transmitter (U8) | `10V`, `SBUS` | Switched 10 V rail |
-| Right, peripherals (U14) | `SDA`, `SCL` | +4v5 rail, marked `5V` |
+| ESC (P1), 8-pin | Top edge, right | +BATT, GND, current sense, ESC telemetry, M1-M4 |
+| Camera (U13), 3-pin | Top edge, left | 5 V, GND, video in |
+| Serial (CN1), 4-pin | Left edge, above USB-C | 4.5 V (+4v5, also powered from USB), GND, PIO UART0 RX, TX |
+| Video transmitter (U8), 6-pin | Bottom edge, left | Switched 10 V, GND, UART0 TX, RX, GND, DJI SBUS (to UART1 RX only through JP1) |
+| Serial (U14), 4-pin | Bottom edge, right | 4.5 V (+4v5, marked `5V`, also powered from USB), GND, PIO UART1 RX, TX |
+
+I2C0 is on solder pads (SDA, SCL), not on a socket. ESC telemetry on P1 shares PIO UART1 RX with U14.
 
 ## Contributing
 

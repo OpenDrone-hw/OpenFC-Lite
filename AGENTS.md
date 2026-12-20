@@ -77,9 +77,9 @@ leaves it unused.
 | Connector | Ref | Part | Function |
 |---|---|---|---|
 | ESC, 8-pin JST SH, side-entry SMD | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
-| VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | +10V, GND, UART0 TX, UART0 RX, GND, UART1 RX |
+| VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | +10V, GND, UART0 TX, UART0 RX, GND, DJI SBUS (to UART1 RX through JP1) |
 | Serial (GPS), 4-pin JST SH | U14 | SM04B-SRSS-TB | +4v5, GND, PIO UART1 RX/TX; I2C0 SDA/SCL on pads J18/J15 |
-| 4-pin JST SH (GPS or receiver) | CN1 | SM04B-SRSS-TB | +4v5, GND, PIO UART0 RX/TX |
+| 4-pin JST SH (GPS or receiver) | CN1 | SM04B-SRSS-TB | +4v5 (4.5 V, powered from USB too), GND, PIO UART0 RX/TX |
 | Camera, 3-pin JST SH | U13 | SM03B-SRSS-TB | +5V, GND, video in |
 | USB-C | USB1 | 16-pin | Configuration and flashing, USB full speed |
 
@@ -104,7 +104,7 @@ stock DJI cable; bridge it to take SBUS from the air unit instead.
 | 18, 19, 20 | SPI0 SCK, MOSI, MISO (IMU) |
 | 21, 22 | UART1 RX, TX |
 | 23 | LED strip, level-shifted by Q2 |
-| 26, 27 | PIO UART1 TX, RX (peripheral connector; RX doubles as ESC telemetry) |
+| 26, 27 | PIO UART1 TX, RX (U14 serial connector; RX doubles as ESC telemetry on P1) |
 | 28, 29, 30, 31 | PWM-capable I/O on the 8-pin connector (Betaflight target: DShot, reverse order) |
 | 40, 41, 45, 47 | ADC: ESC current, VBAT divider, RSSI, spare pad |
 | 42, 43, 44, 46 | SPI1 SCK, MOSI, MISO, CS (microSD) |
@@ -178,6 +178,7 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 | Rev | Date | Change |
 |---|---|---|
+| Rev3.4 | 2026-12-20 | TLV76733 3.3 V LDO (16 V in) and gyro LDO fed from +3.3V, C28 4.7 uF. IMU pins 2 and 3 open. U14 4-pin serial connector instead of the 6-pin UART + I2C. CN1 on +4v5. JP1 solder jumper for DJI SBUS. PG LED pull-up on +3.3V. L1 polarity dot at pad 1. 1.6 mm stackup. Export `OpenFC-Lite-rev3.4`. |
 | Rev3.3 | 2026-08-25 | Export `OpenFC-Lite-rev3.3`. Silkscreen brand: incutec. |
 | Rev 3.1 | 2026-08-14 | TPS2116 mux replaced by the DSK24 diode-OR into +4v5. |
 | Rev 3 | 2026-08-11 | LMR51635 bucks raise input to 3S-8S, LP5912-1.8 gyro LDO, BMI270 IMU. |
