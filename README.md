@@ -94,7 +94,15 @@ first; TX and RX are named from the controller's side.
 | Video transmitter (U8), 6-pin | Bottom edge, left | Switched 10 V, GND, UART0 TX, RX, GND, DJI SBUS (to UART1 RX only through JP1) |
 | Serial (U14), 4-pin | Bottom edge, right | 4.5 V (+4v5, marked `4.5v`, also powered from USB), GND, PIO UART1 RX, TX |
 
-I2C0 is on solder pads (SDA, SCL), not on a socket. ESC telemetry on P1 shares PIO UART1 RX with U14.
+I2C0 is on solder pads (SDA, SCL), not on a socket.
+
+GPS on U14: its RX line (PIO UART1 RX, U14 pin 3) is the same net as P1 pin 4,
+ESC telemetry. That is fine with OpenESC, which leaves pin 4 unconnected; an
+ESC that drives its telemetry pin would fight the GPS. The Betaflight 2026.6.3
+build ([opendrone.be/guides/flash](https://opendrone.be/guides/flash)) leaves
+the port free for GPS. A board that reports `OPENFC_LITE_RP2350B`
+(2026.12.0-alpha) has ESC sensor on that port: turn off ESC sensor in the
+Configuration tab and clear its port in the Ports tab before you assign GPS.
 
 ## Contributing
 
