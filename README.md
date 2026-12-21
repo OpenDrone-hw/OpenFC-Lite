@@ -50,9 +50,9 @@ and download `OpenFC-Lite-<rev>-schematic.pdf` from its assets.
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
-Official firmware: Betaflight 2026.12.x, target
-[`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE) (`ODRO`).
-The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3.
+The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3,
+target [`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE)
+(`ODRO`), the name upstream Betaflight uses for this board.
 Despite its name it is the build flashed on both rev3.3 and rev3.4 boards.
 Rev2 boards (no revision marking on the PCB) need the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
