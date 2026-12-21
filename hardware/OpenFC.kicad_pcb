@@ -21436,7 +21436,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
