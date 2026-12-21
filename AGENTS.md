@@ -125,8 +125,8 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
 ## Firmware
 
 [Betaflight](https://github.com/betaflight/betaflight), target
-`BOARD_NAME = OPENFC_LITE`, `MANUFACTURER_ID = ODRO`. The image for rev3.3 is
-`firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE.uf2`, sha256 `af840beae0e4e5ccea949f0722ec63b84a0ae0f315dae8a0e967e30d757c6a45`; older images are in
+`BOARD_NAME = OPENFC_LITE`, `MANUFACTURER_ID = ODRO`. The image for rev3.3 and rev3.4
+(named for rev3.3) is `firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE.uf2`, sha256 `af840beae0e4e5ccea949f0722ec63b84a0ae0f315dae8a0e967e30d757c6a45`; older images are in
 `firmware/archive/`. Rev 2 boards need the I/O remap for their shorted nets, target `OPENFC_LITE_REV2_RP2350B`; their image is in `firmware/archive/`.
 
 Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `d6939ca` (code as `f5f05a4`, the commit the two test builds flew; the later commit only adds `OPENDRONE.md`); what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `odro-openfc-lite`, commit `3b9d568`, folder `configs/ODRO/` (as `673b338` on `opendrone/openfc-targets` with the manufacturer ID and board names of the upstream PR). Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.

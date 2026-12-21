@@ -53,11 +53,12 @@ Which build a board ships with, which file to install and how to update:
 Official firmware: Betaflight 2026.12.x, target
 [`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE) (`ODRO`).
 The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3.
+Despite its name it is the build flashed on both rev3.3 and rev3.4 boards.
 Rev2 boards (no revision marking on the PCB) need the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
 grounded on rev2.
 
-### Build the rev3.3 image
+### Build the rev3.3 and rev3.4 image
 
 Check out [betaflight `d6939ca`](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
 and [betaflight-config `3b9d568`](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE)
@@ -75,10 +76,11 @@ SOURCE_DATE_EPOCH=1796315832 make \
 ```
 
 The timestamp reproduces the release build date. Compare the resulting
-`obj/betaflight_2026.6.3_RP2350B_OPENFC_LITE.uf2` with the [rev3.3 file](firmware/).
+`obj/betaflight_2026.6.3_RP2350B_OPENFC_LITE.uf2` with the [rev3.3 file](firmware/), the file flashed on rev3.3 and rev3.4.
 
 For an RP2350A-family build example, see [OpenFC Lite Mini](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI).
-Its rev3.3 image uses `CONFIG=OPENFC_LITE_MINI` and `SOURCE_DATE_EPOCH=1796315823`.
+Its ODRO build uses `CONFIG=OPENFC_LITE_MINI` and `SOURCE_DATE_EPOCH=1796315823`;
+that file is archived there and is not the one flashed on Mini boards.
 The boards have different pin assignments. Use only the image for your board.
 
 ## Connectors
