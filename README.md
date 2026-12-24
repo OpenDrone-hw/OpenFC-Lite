@@ -48,6 +48,8 @@ and download `OpenFC-Lite-<rev>-schematic.pdf` from its assets.
 
 ## Firmware
 
+The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
+
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
@@ -98,7 +100,7 @@ for an older board see [Rev3.3 boards](#rev33-boards).
 
 | Socket | Where | Pins |
 |---|---|---|
-| ESC (P1), 8-pin | Top edge, right | +BATT, GND, current sense, ESC telemetry, M1-M4 |
+| ESC (P1), 8-pin | Top edge, right | +BATT, GND, current sense, ESC telemetry, M1-M4. The cable goes pin 1 to pin 1 on an OpenESC |
 | Camera (U13), 3-pin | Top edge, left | 5 V, GND, video in |
 | Serial (CN1), 4-pin | Left edge, above USB-C | 4.5 V (+4v5, also powered from USB), GND, PIO UART0 RX, TX |
 | Video transmitter (U8), 6-pin | Bottom edge, left | Switched 10 V, GND, UART0 TX, RX, GND, DJI SBUS (to UART1 RX only through JP1) |
@@ -122,6 +124,9 @@ serial port by default:
 | PIO UART1 | Serial (U14) pins 3, 4; RX also on ESC (P1) pin 4 | nothing (ESC sensor off) |
 
 A receiver on CN1 needs Serial RX moved to PIO UART0 in the Ports tab.
+
+**Analog OSD**: Betaflight 2026.6.3 starts set up for a digital video system. In
+the OSD tab set Video Format to Auto, PAL or NTSC and save.
 
 **Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
 `TP0` and set PIO UART0 to `VTX (TBS SmartAudio)` or `VTX (IRC Tramp)` in the
@@ -156,7 +161,9 @@ set gps_uart = PIOUART1
 save
 ```
 
-The 10 V output is always on with this version; `USER1` does nothing.
+The 10 V output is always on with this version; `USER1` does nothing. With its
+build `d593400` the analog OSD stays blank while the LED strip is on
+([#80](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/80)).
 
 **2026.6.0-alpha** cannot do SmartAudio or IRC Tramp on any port.
 
