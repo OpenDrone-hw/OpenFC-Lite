@@ -104,8 +104,11 @@ for an older board see [Rev3.3 boards](#rev33-boards).
 | Video transmitter (U8), 6-pin | Bottom edge, left | Switched 10 V, GND, UART0 TX, RX, GND, DJI SBUS (to UART1 RX only through JP1) |
 | Serial (U14), 4-pin | Bottom edge, right | 4.5 V (+4v5, marked `4.5v`, also powered from USB), GND, PIO UART1 RX, TX |
 
-I2C0 is on solder pads (SDA, SCL), not on a socket. UART1 is on solder
-pads only: RX on J9 and J45, TX on J13.
+I2C0 is on solder pads (SDA, SCL), not on a socket. UART1 is on the solder
+pads `RX1` (J9) and `TX1` (J13) only.
+
+The 10 V output (U8 pin 1 and the `10V` pads) is on as soon as the battery is
+connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
 
 What the Betaflight 2026.6.3 build
 ([opendrone.be/guides/flash](https://opendrone.be/guides/flash)) puts on each
@@ -114,7 +117,7 @@ serial port by default:
 | Betaflight port | Where | Default |
 |---|---|---|
 | UART0 | Video transmitter (U8) pins 3, 4 | MSP DisplayPort |
-| UART1 | Pads J9/J45 (RX), J13 (TX); U8 pin 6 through JP1 | Serial RX, CRSF |
+| UART1 | Pads `RX1` (J9), `TX1` (J13); U8 pin 6 through JP1 | Serial RX, CRSF |
 | PIO UART0 | Serial (CN1) pins 3, 4 | nothing |
 | PIO UART1 | Serial (U14) pins 3, 4; RX also on ESC (P1) pin 4 | nothing (ESC sensor off) |
 
@@ -152,6 +155,8 @@ feature GPS
 set gps_uart = PIOUART1
 save
 ```
+
+The 10 V output is always on with this version; `USER1` does nothing.
 
 **2026.6.0-alpha** cannot do SmartAudio or IRC Tramp on any port.
 
