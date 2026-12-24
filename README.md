@@ -164,7 +164,7 @@ The 10 V output is always on with this version; `USER1` does nothing.
 
 | Where | On rev3.3 |
 |---|---|
-| Serial (U14) | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL |
+| Serial (U14) | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL. The video transmitter plug (U8) looks the same, with 10 V on pin 1: a GPS plugged in there breaks |
 | Front pads | The labels `TP1` and `RP1` are swapped here too: the pad marked `RP1` is TX |
 | Serial (CN1) | Pin 1 is 5 V, not powered from USB |
 | Video transmitter (U8) | Pin 6, DJI SBUS, is wired to UART1 RX directly, without JP1 |
