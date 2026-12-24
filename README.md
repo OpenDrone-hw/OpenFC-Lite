@@ -24,6 +24,7 @@ mounting pattern, part of the incutec OpenDrone line.
 | Barometer | None |
 | Blackbox | microSD |
 | OSD | Analog and digital |
+| Analog VTX control | SmartAudio or IRC Tramp, on pad TP0 |
 | UARTs | 4 |
 | General-purpose I/O | 4 PWM-capable pins (GPIO28-31) on the 8-pin connector, bidirectional DShot in Betaflight |
 | RX | External, CRSF or SBUS |
@@ -87,6 +88,8 @@ The boards have different pin assignments. Use only the image for your board.
 
 In the [back view](images/back.png), USB-C is on the left. Pin 1 is listed
 first; TX and RX are named from the controller's side.
+This is rev3.4. The revision is printed on the back, next to the camera socket;
+for an older board see [Rev3.3 boards](#rev33-boards).
 
 | Socket | Where | Pins |
 |---|---|---|
@@ -112,12 +115,49 @@ serial port by default:
 
 A receiver on CN1 needs Serial RX moved to PIO UART0 in the Ports tab.
 
-GPS on U14: its RX line (PIO UART1 RX, U14 pin 3) is the same net as P1 pin 4,
-ESC telemetry. That is fine with OpenESC, which leaves pin 4 unconnected; an
-ESC that drives its telemetry pin would fight the GPS. The 2026.6.3 build
-leaves PIO UART1 free for GPS. A board that reports `OPENFC_LITE_RP2350B`
-(2026.12.0-alpha) has ESC sensor on that port: turn off ESC sensor in the
-Configuration tab and clear its port in the Ports tab before you assign GPS.
+**Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
+`TP0` and set PIO UART0 to `VTX (TBS SmartAudio)` or `VTX (IRC Tramp)` in the
+Ports tab. `TX0` and `TX1` do not work for this: the VTX answers on the same
+wire, and UART0 and UART1 cannot listen on their TX pin. With a GPS on U14 and
+an LED strip as well, VTX control stays off, because the three share four PIO
+state machines: put the GPS on `TX0` and `RX0`, which an analog VTX leaves free.
+
+**GPS on U14**: set PIO UART1 to GPS in the Ports tab. The RX line (U14 pin 3)
+is the same net as P1 pin 4, ESC telemetry. That is fine with OpenESC, which
+leaves pin 4 unconnected; an ESC that drives its telemetry pin would fight the
+GPS.
+
+### Boards that report another firmware version
+
+The steps above are for Betaflight 2026.6.3. Type `version` in the CLI tab to see
+what your board runs; [updating](https://opendrone.be/guides/flash) is the
+simplest way out of what follows.
+
+**2026.12.0-alpha** sets each port in the tab of its function (GPS, Video
+Transmitter, Motors); the Ports tab only shows them, and a Betaflight app older
+than 2026.12 cannot save them. The ESC sensor is preset on PIO UART1, the port of
+U14. When GPS and the ESC sensor claim one port, this version takes the port away
+from both and turns GPS off, also when the ESC sensor switch is off. Free the
+port first, in the CLI tab:
+
+```
+feature -ESC_SENSOR
+set esc_sensor_uart = NONE
+feature GPS
+set gps_uart = PIOUART1
+save
+```
+
+**2026.6.0-alpha** cannot do SmartAudio or IRC Tramp on any port.
+
+### Rev3.3 boards
+
+| Where | On rev3.3 |
+|---|---|
+| Serial (U14) | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL |
+| Front pads | The labels `TP1` and `RP1` are swapped here too: the pad marked `RP1` is TX |
+| Serial (CN1) | Pin 1 is 5 V, not powered from USB |
+| Video transmitter (U8) | Pin 6, DJI SBUS, is wired to UART1 RX directly, without JP1 |
 
 ## Contributing
 
