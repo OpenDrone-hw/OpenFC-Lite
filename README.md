@@ -53,11 +53,6 @@ The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
-**Boards before rev3.4: connect the battery before you plug in USB.** USB on its
-own can damage the 3.3 V and gyro regulators
-([#125](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/125)). The revision is printed on
-the back of the board.
-
 The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3,
 target [`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE)
 (`ODRO`), the name upstream Betaflight uses for this board.
