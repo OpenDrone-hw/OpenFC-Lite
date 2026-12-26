@@ -126,9 +126,13 @@ the OSD tab set Video Format to Auto, PAL or NTSC and save.
 **Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
 `TP0` and set PIO UART0 to `VTX (TBS SmartAudio)` or `VTX (IRC Tramp)` in the
 Ports tab. `TX0` and `TX1` do not work for this: the VTX answers on the same
-wire, and UART0 and UART1 cannot listen on their TX pin. With a GPS on U14 and
-an LED strip as well, VTX control stays off, because the three share four PIO
-state machines: put the GPS on `TX0` and `RX0`, which an analog VTX leaves free.
+wire, and UART0 and UART1 cannot listen on their TX pin.
+
+With a GPS on U14, VTX control stays off until you turn `LED_STRIP` off in the
+Configuration tab, even if you have no LEDs: Betaflight turns that feature on by
+default, and the three share four PIO state machines. To use a GPS, VTX control
+and LEDs together, put the GPS on `TX0` and `RX0`, which an analog VTX leaves
+free.
 
 **GPS on U14**: set PIO UART1 to GPS in the Ports tab. The RX line (U14 pin 3)
 is the same net as P1 pin 4, ESC telemetry. That is fine with OpenESC, which
