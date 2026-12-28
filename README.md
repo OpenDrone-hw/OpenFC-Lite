@@ -53,38 +53,13 @@ The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
-The [rev3.3 image](firmware/) here is an OpenDrone build of Betaflight 2026.6.3,
-target [`OPENFC_LITE`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE)
-(`ODRO`), the name upstream Betaflight uses for this board.
-Despite its name it is the build flashed on both rev3.3 and rev3.4 boards.
+The same file is in [`firmware/`](firmware/). Despite its name it is the build for
+both rev3.3 and rev3.4 boards.
 Rev2 boards (no revision marking on the PCB) need the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
 grounded on rev2.
 
-### Build the rev3.3 and rev3.4 image
-
-Check out [betaflight `d6939ca`](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
-and [betaflight-config `3b9d568`](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE)
-side by side. The target uses `config.h`, `config.mk` and `pico_flash_mem.ld`.
-Start in a clean `betaflight/` tree with [Arm GCC 13.3.Rel1](https://github.com/OpenDrone-hw/betaflight/blob/baf5976e73618a0379da63f28613f7d0d5128bf2/OPENDRONE.md#build)
-and `picotool` 2.3.0 on your path. The submodule pins Pico SDK `ee68c78d`.
-
-```sh
-git submodule update --init --checkout --recursive -- lib/modules/pico-sdk
-SOURCE_DATE_EPOCH=1796315832 make \
-  CONFIG=OPENFC_LITE \
-  CONFIG_DIR=../betaflight-config \
-  OPTIONS="USE_MAG USE_BARO" \
-  PICOTOOL="$(command -v picotool)"
-```
-
-The timestamp reproduces the release build date. Compare the resulting
-`obj/betaflight_2026.6.3_RP2350B_OPENFC_LITE.uf2` with the [rev3.3 file](firmware/), the file flashed on rev3.3 and rev3.4.
-
-For an RP2350A-family build example, see [OpenFC Lite Mini](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI).
-Its ODRO build uses `CONFIG=OPENFC_LITE_MINI` and `SOURCE_DATE_EPOCH=1796315823`;
-that file is archived there and is not the one flashed on Mini boards.
-The boards have different pin assignments. Use only the image for your board.
+How the image is built: [OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md#build).
 
 ## Connectors
 
@@ -107,8 +82,7 @@ pads `RX1` (J9) and `TX1` (J13) only.
 The 10 V output (U8 pin 1 and the `10V` pads) is on as soon as the battery is
 connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
 
-What the Betaflight 2026.6.3 build
-([opendrone.be/guides/flash](https://opendrone.be/guides/flash)) puts on each
+What the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash) puts on each
 serial port by default:
 
 | Betaflight port | Where | Default |
@@ -120,7 +94,7 @@ serial port by default:
 
 A receiver on CN1 needs Serial RX moved to PIO UART0 in the Ports tab.
 
-**Analog OSD**: Betaflight 2026.6.3 starts set up for a digital video system. In
+**Analog OSD**: Betaflight starts set up for a digital video system. In
 the OSD tab set Video Format to Auto, PAL or NTSC and save.
 
 **Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
@@ -139,32 +113,13 @@ is the same net as P1 pin 4, ESC telemetry. That is fine with OpenESC, which
 leaves pin 4 unconnected; an ESC that drives its telemetry pin would fight the
 GPS.
 
-### Boards that report another firmware version
-
-The steps above are for Betaflight 2026.6.3. Type `version` in the CLI tab to see
-what your board runs; [updating](https://opendrone.be/guides/flash) is the
-simplest way out of what follows.
-
-**2026.12.0-alpha** sets each port in the tab of its function (GPS, Video
-Transmitter, Motors); the Ports tab only shows them, and a Betaflight app older
-than 2026.12 cannot save them. The ESC sensor is preset on PIO UART1, the port of
-U14. When GPS and the ESC sensor claim one port, this version takes the port away
-from both and turns GPS off, also when the ESC sensor switch is off. Free the
-port first, in the CLI tab:
-
-```
-feature -ESC_SENSOR
-set esc_sensor_uart = NONE
-feature GPS
-set gps_uart = PIOUART1
-save
-```
-
-The 10 V output is always on with this version; `USER1` does nothing. With its
-build `d593400` the analog OSD stays blank while the LED strip is on
-([#80](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/80)).
-
-**2026.6.0-alpha** cannot do SmartAudio or IRC Tramp on any port.
+These steps are for the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+Type `version` in the CLI tab; if yours is another one, update. Known faults of
+older builds: [#80](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/80),
+[#81](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/81),
+[#123](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/123),
+[#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
+2026.12.0-alpha the 10 V output is always on.
 
 ### Rev3.3 boards
 
