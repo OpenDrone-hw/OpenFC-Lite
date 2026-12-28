@@ -76,18 +76,15 @@ leaves it unused.
 
 | Connector | Ref | Part | Function |
 |---|---|---|---|
-| ESC, 8-pin JST SH, side-entry SMD | P1 | SM08B-SRSS-TB | +BATT, GND, current sense, ESC telemetry, 4x PWM-capable I/O |
-| VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | +10V, GND, UART0 TX, UART0 RX, GND, DJI SBUS (to UART1 RX through JP1) |
-| Serial (GPS), 4-pin JST SH | U14 | SM04B-SRSS-TB | +4v5, GND, PIO UART1 RX/TX; I2C0 SDA/SCL on pads J18/J15 |
-| 4-pin JST SH (GPS or receiver) | CN1 | SM04B-SRSS-TB | +4v5 (4.5 V, powered from USB too), GND, PIO UART0 RX/TX |
-| Camera, 3-pin JST SH | U13 | SM03B-SRSS-TB | +5V, GND, video in |
+| ESC, 8-pin JST SH, side-entry SMD | P1 | SM08B-SRSS-TB | 4-in-1 ESC |
+| VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB | Video transmitter |
+| Serial (GPS), 4-pin JST SH | U14 | SM04B-SRSS-TB | GPS; I2C0 SDA/SCL on pads J18/J15 |
+| 4-pin JST SH (GPS or receiver) | CN1 | SM04B-SRSS-TB | GPS or receiver |
+| Camera, 3-pin JST SH | U13 | SM03B-SRSS-TB | Analog camera |
 | USB-C | USB1 | 16-pin | Configuration and flashing, USB full speed |
 
-Everything else is solder pads (`pads` sheet).
-
-JP1, a solder jumper open by default, links VTX connector U8 pin 6 (DJI SBUS) to
-UART1 RX, the default Serial RX. Open, an ELRS receiver on UART1 works with the
-stock DJI cable; bridge it to take SBUS from the air unit instead.
+Pins and solder jumper JP1: [README](README.md#connectors). Everything else is
+solder pads (`pads` sheet).
 
 ### GPIO map
 
@@ -124,25 +121,15 @@ VBAT sits on its 100k/10k divider with the same 100 nF.
 
 ## Firmware
 
-[Betaflight](https://github.com/betaflight/betaflight), target
-`BOARD_NAME = OPENFC_LITE`, `MANUFACTURER_ID = ODRO`. The image for rev3.3 and rev3.4
-(named for rev3.3) is `firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE.uf2`, sha256 `af840beae0e4e5ccea949f0722ec63b84a0ae0f315dae8a0e967e30d757c6a45`; older images are in
-`firmware/archive/`. Rev 2 boards need the I/O remap for their shorted nets, target `OPENFC_LITE_REV2_RP2350B`; their image is in `firmware/archive/`.
-
-Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `d6939ca` (code as `f5f05a4`, the commit the two test builds flew; the later commit only adds `OPENDRONE.md`); what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `odro-openfc-lite`, commit `3b9d568`, folder `configs/ODRO/` (as `673b338` on `opendrone/openfc-targets` with the manufacturer ID and board names of the upstream PR). Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
-
-Flashing and updating: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+[Betaflight](https://github.com/betaflight/betaflight). How to update:
+[opendrone.be/guides/flash](https://opendrone.be/guides/flash). Which builds boards shipped
+with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
+The file: [README](README.md#firmware). Source, build and tests:
+[OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
 
 The LED pad is non-inverting: Q2 has its gate on 3.3 V and its source on
 GPIO23, with R18 (2.4k to +4v5) on the pad. (The OpenFC Lite 20x20's Q6 is
 gate-driven with the source on GND and does invert.)
-
-PIO budget: PIO0 DShot, PIO1 both PIO UARTs (TX3/RX3; TX4/RX4 with ESC
-telemetry on RX4) plus the LED strip (`PIO_LEDSTRIP_INDEX 1`), PIO2 the FB OSD.
-On PIO2 the LED strip would leave no room for the OSD program (31 of 32
-instructions) and the analog OSD stays blank. With #15901 receive-only ESC
-telemetry takes one state machine, so GPS on PIOUART0 + ESC telemetry + LED
-strip fit; both PIO UARTs fully used plus the LED strip do not.
 
 ## Repo
 
@@ -151,9 +138,8 @@ strip fit; both PIO UARTs fully used plus the LED strip do not.
 | Maintainer | @Just4Stan (Discord: juststan_) |
 | KiCad project | `hardware/OpenFC.kicad_pro` |
 | Root schematic | `hardware/OpenFC.kicad_sch`; sub-sheets `rp2350a` (MCU, USB-C, 12 MHz crystal, boot button, buzzer and LED-strip FETs), `power` (10 V and 5 V bucks, USB/BATT diode-OR, 3.3 V and 1.8 V LDOs), `imu` (IMU on SPI0), `osd` (analog OSD chain), `blackbox` (microSD on SPI1), `pads` (JST SH connectors and solder pads) |
-| Board | `hardware/OpenFC.kicad_pcb`, 6 layers, 1.6 mm |
-| Design rules | `hardware/OpenFC.kicad_dru`, canonical block only |
-| Board setup | 0.09 mm clearance and track, via 0.35 on 0.20 drill |
+| Board | `hardware/OpenFC.kicad_pcb` |
+| Design rules | `hardware/OpenFC.kicad_dru`, the template rules |
 
 **The project is called `OpenFC` here and in [OpenFC Lite 20x20](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini)**,
 the 20 x 20 mm RP2354A sibling: check which repo you are in before importing a
@@ -176,17 +162,4 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 ## Revisions
 
-| Rev | Date | Change |
-|---|---|---|
-| Rev3.4 | 2026-12-20 | TLV76733 3.3 V LDO (16 V in) and gyro LDO fed from +3.3V, C28 4.7 uF. IMU pins 2 and 3 open. U14 4-pin serial connector instead of the 6-pin UART + I2C. CN1 on +4v5. JP1 solder jumper for DJI SBUS. PG LED pull-up on +3.3V. L1 polarity dot at pad 1. 1.6 mm stackup. Export `OpenFC-Lite-rev3.4`. |
-| Rev3.3 | 2026-08-25 | Export `OpenFC-Lite-rev3.3`. Silkscreen brand: incutec. |
-| Rev 3.1 | 2026-08-14 | TPS2116 mux replaced by the DSK24 diode-OR into +4v5. |
-| Rev 3 | 2026-08-11 | LMR51635 bucks raise input to 3S-8S, LP5912-1.8 gyro LDO, BMI270 IMU. |
-| Rev 2 | 2026-06-06 | Flown. |
-| Rev 1 |  | First prototype, bench tested. Predates this repo; shared history with the Mini. |
-
-## By task
-
-- Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
-- After a board change, list what is now stale (README renders, release, web board art and 3D, production pack): `python3 <hardware-tooling>/hardware/derived_check.py .`; outputs, their sources and the command that regenerates each are in `derived.json`.
-- Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
+Per revision, with what changed: [releases](https://github.com/OpenDrone-hw/OpenFC-Lite/releases).
