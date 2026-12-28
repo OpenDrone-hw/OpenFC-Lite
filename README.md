@@ -50,8 +50,8 @@ and download `OpenFC-Lite-<rev>-schematic.pdf` from its assets.
 
 The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 
-Which build a board ships with, which file to install and how to update:
-[opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+Which file to install and how to update: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+Which builds boards shipped with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
 
 The same file is in [`firmware/`](firmware/). Despite its name it is the build for
 both rev3.3 and rev3.4 boards.
