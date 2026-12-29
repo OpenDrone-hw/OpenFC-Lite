@@ -38,7 +38,7 @@ mounting pattern, part of the incutec OpenDrone line.
 
 * 2S also works. The 10 V output then drops to battery voltage.
 
-DJI O3 or O4: the SBUS wire (VTX connector pin 6) reaches UART1 RX, the default receiver input, only through solder jumper JP1, which ships open. A receiver on the RX1 pad works with the stock DJI cable. To take SBUS from the air unit instead, bridge JP1. On rev3.3 boards pin 6 is wired to RX1 directly: remove the SBUS wire from the DJI cable when a receiver is fitted.
+DJI O3 or O4: the SBUS wire (VTX connector pin 6) reaches UART1 RX, the default receiver input, only through solder jumper JP1, which ships open. A receiver on the RX1 pad works with the stock DJI cable. To take SBUS from the air unit instead, bridge JP1. On a rev3.3 FC pin 6 is wired to RX1 directly: remove the SBUS wire from the DJI cable when a receiver is fitted.
 
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
@@ -48,25 +48,34 @@ and download `OpenFC-Lite-<rev>-schematic.pdf` from its assets.
 
 ## Firmware
 
-The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
+The FC runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 
-Which file to install and how to update: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-Which builds boards shipped with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
+| | |
+|---|---|
+| Firmware | [Betaflight](https://github.com/betaflight/betaflight) |
+| Ships with | 2026.12.0-alpha or 2026.6.3 |
+| Newest tested | 2026.6.3 |
+| Official release | None yet. [Betaflight has the FC](https://github.com/betaflight/config/pull/1284), but not in a stable version |
+| Our file | [2026.6.3](firmware/OpenFC-Lite-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE.uf2), for rev3.3 and rev3.4 |
+| SHA-256 | `af840beae0e4e5ccea949f0722ec63b84a0ae0f315dae8a0e967e30d757c6a45` |
+| Source of 2026.6.3 | [Betaflight](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f), [target](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091), [how it is built](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md#build) |
+| Source of 2026.12.0-alpha | [Betaflight](https://github.com/betaflight/betaflight/tree/d593400a05a5e142c0f6f83cc45c237ef078c634), [target](https://github.com/OpenDrone-hw/betaflight-config/tree/a2b666618fdbd87c7de965a1d102bff0543a020a) |
+| Name in the CLI | `OPENFC_LITE_RP2350B` or `OPENFC_LITE` |
+| How to update | [opendrone.be/guides/flash](https://opendrone.be/guides/flash) |
 
-The same file is in [`firmware/`](firmware/). Despite its name it is the build for
-both rev3.3 and rev3.4 boards.
-Rev2 boards (no revision marking on the PCB) need the rev2 image from the
+Type `version` in the CLI tab to see what your FC runs. Use our file until a
+stable Betaflight has this FC.
+
+A rev2 FC (no revision marking on the PCB) needs the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
 grounded on rev2.
-
-How the image is built: [OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md#build).
 
 ## Connectors
 
 In the [back view](images/back.png), USB-C is on the left. Pin 1 is listed
 first; TX and RX are named from the controller's side.
 This is rev3.4. The revision is printed on the back, next to the camera socket;
-for an older board see [Rev3.3 boards](#rev33-boards).
+for an older FC see [Rev3.3](#rev33).
 
 | Socket | Where | Pins |
 |---|---|---|
@@ -121,7 +130,7 @@ older builds: [#80](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/80),
 [#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
 2026.12.0-alpha the 10 V output is always on.
 
-### Rev3.3 boards
+### Rev3.3
 
 | Where | On rev3.3 |
 |---|---|
