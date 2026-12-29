@@ -38,7 +38,7 @@ mounting pattern, part of the incutec OpenDrone line.
 
 * 2S also works. The 10 V output then drops to battery voltage.
 
-DJI O3 or O4: the SBUS wire (VTX connector pin 6) reaches UART1 RX, the default receiver input, only through solder jumper JP1, which ships open. A receiver on the RX1 pad works with the stock DJI cable. To take SBUS from the air unit instead, bridge JP1. On rev3.3 boards pin 6 is wired to RX1 directly: remove the SBUS wire from the DJI cable when a receiver is fitted.
+DJI O3 or O4: the SBUS wire (VTX connector pin 6) reaches UART1 RX, the default receiver input, only through solder jumper JP1, which ships open. A receiver on the RX1 pad works with the stock DJI cable. To take SBUS from the air unit instead, bridge JP1. On a rev3.3 FC pin 6 is wired to RX1 directly: remove the SBUS wire from the DJI cable when a receiver is fitted.
 
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
@@ -48,14 +48,14 @@ and download `OpenFC-Lite-<rev>-schematic.pdf` from its assets.
 
 ## Firmware
 
-The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
+The FC runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 
 Which file to install and how to update: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-Which builds boards shipped with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
+Which build each FC shipped with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
 
 The same file is in [`firmware/`](firmware/). Despite its name it is the build for
-both rev3.3 and rev3.4 boards.
-Rev2 boards (no revision marking on the PCB) need the rev2 image from the
+both rev3.3 and rev3.4.
+A rev2 FC (no revision marking on the PCB) needs the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
 grounded on rev2.
 
@@ -66,7 +66,7 @@ How the image is built: [OPENDRONE.md](https://github.com/OpenDrone-hw/betafligh
 In the [back view](images/back.png), USB-C is on the left. Pin 1 is listed
 first; TX and RX are named from the controller's side.
 This is rev3.4. The revision is printed on the back, next to the camera socket;
-for an older board see [Rev3.3 boards](#rev33-boards).
+for an older FC see [Rev3.3](#rev33).
 
 | Socket | Where | Pins |
 |---|---|---|
@@ -121,7 +121,7 @@ older builds: [#80](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/80),
 [#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
 2026.12.0-alpha the 10 V output is always on.
 
-### Rev3.3 boards
+### Rev3.3
 
 | Where | On rev3.3 |
 |---|---|
