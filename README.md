@@ -123,19 +123,14 @@ leaves pin 4 unconnected; an ESC that drives its telemetry pin would fight the
 GPS.
 
 These steps are for the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-Type `version` in the CLI tab; if yours is another one, update. Known faults of
-older builds: [#80](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/80),
-[#81](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/81),
-[#123](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/123),
-[#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
-2026.12.0-alpha the 10 V output is always on.
+Type `version` in the CLI tab; if yours is another one, update.
 
 ### Rev3.3
 
 | Where | On rev3.3 |
 |---|---|
-| Serial (U14) | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL. The video transmitter plug (U8) looks the same, with 10 V on pin 1: a GPS plugged in there breaks |
-| Front pads | The labels `TP1` and `RP1` are swapped here too: the pad marked `RP1` is TX |
+| Serial (U14) | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL |
+| Front pads | The pad marked `TP1` is RX, the pad marked `RP1` is TX |
 | Serial (CN1) | Pin 1 is 5 V, not powered from USB |
 | Video transmitter (U8) | Pin 6, DJI SBUS, is wired to UART1 RX directly, without JP1 |
 
