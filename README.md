@@ -123,7 +123,7 @@ is the same net as P1 pin 4, ESC telemetry. That is fine with OpenESC, which
 leaves pin 4 unconnected; an ESC that drives its telemetry pin would fight the
 GPS.
 
-These steps are for the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+These steps are for rev3.3 and newer, with the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 Type `version` in the CLI tab; if yours is another one, update.
 
 ### Rev3.3
