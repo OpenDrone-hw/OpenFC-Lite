@@ -89,7 +89,8 @@ I2C0 is on solder pads (SDA, SCL), not on a socket. UART1 is on the solder
 pads `RX1` (J9) and `TX1` (J13) only.
 
 The 10 V output (U8 pin 1 and the `10V` pads) is on as soon as the battery is
-connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
+connected, and off on USB power alone. With Betaflight 2026.6.3,
+mode `USER1` in the Modes tab turns it off.
 
 What the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash) puts on each
 serial port by default:
@@ -129,10 +130,10 @@ Type `version` in the CLI tab; if yours is another one, update.
 
 | Where | On rev3.3 |
 |---|---|
-| Serial (U14) | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL |
+| Serial (U14), for the GPS | 6-pin: 4.5 V, GND, PIO UART1 RX (marked `TP1`), TX (marked `RP1`), SDA, SCL |
 | Front pads | The pad marked `TP1` is RX, the pad marked `RP1` is TX |
 | Serial (CN1) | Pin 1 is 5 V, not powered from USB |
-| Video transmitter (U8) | Pin 6, DJI SBUS, is wired to UART1 RX directly, without JP1 |
+| Video transmitter (U8), only for the VTX | Pin 1 is 10 V. Pin 6, DJI SBUS, is wired to UART1 RX directly, without JP1 |
 
 ## Contributing
 
