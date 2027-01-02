@@ -74,7 +74,7 @@ grounded on rev2.
 
 | | |
 |---|---|
-| INAV | [Test version](https://github.com/iNavFlight/inav/pull/12236), no release yet. No analog OSD or bidirectional DShot. Check the gyro direction before you fly: [INAV's page](https://github.com/iNavFlight/inav/blob/next-10.1/docs/boards/OPENFC_LITE.md) |
+| INAV | [Test version](https://github.com/iNavFlight/inav/pull/12236) for rev3.3 and newer, no release yet. No analog OSD or bidirectional DShot. Check the gyro direction before you fly: [INAV's page](https://github.com/iNavFlight/inav/blob/next-10.1/docs/boards/OPENFC_LITE.md) |
 | ArduPilot | Not yet. [Support for the chip](https://github.com/ArduPilot/ardupilot/pull/32995) is in review |
 | PX4 | No, PX4 [does not support the chip](https://github.com/PX4/PX4-Autopilot/issues/24187) |
 
