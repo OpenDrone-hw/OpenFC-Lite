@@ -48,7 +48,7 @@ and download `OpenFC-Lite-<rev>-schematic.pdf` from its assets.
 
 ## Firmware
 
-The FC runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
+The FC runs Betaflight. INAV has a test version for it, see [Other firmware](#other-firmware).
 
 | | |
 |---|---|
@@ -69,6 +69,14 @@ stable Betaflight has this FC.
 A rev2 FC (no revision marking on the PCB) needs the rev2 image from the
 [archive](firmware/archive/): rev3.3 moves motor outputs to GPIOs that are
 grounded on rev2.
+
+### Other firmware
+
+| | |
+|---|---|
+| INAV | [Test version](https://github.com/iNavFlight/inav/pull/12236), no release yet. No analog OSD or bidirectional DShot. Check the gyro direction before you fly: [INAV's page](https://github.com/iNavFlight/inav/blob/next-10.1/docs/boards/OPENFC_LITE.md) |
+| ArduPilot | Not yet. [Support for the chip](https://github.com/ArduPilot/ardupilot/pull/32995) is in review |
+| PX4 | No, PX4 [does not support the chip](https://github.com/PX4/PX4-Autopilot/issues/24187) |
 
 ## Connectors
 
